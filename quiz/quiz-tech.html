@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technical General Quiz | DGCA Prep 2026</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="nav-logo"><span class="logo-icon">✈</span> DGCA PREP</a>
+  <ul class="nav-links">
+    <li><a href="../subjects/technical.html">Technical</a></li>
+    <li><a href="quiz-home.html">🎯 All Tests</a></li>
+  </ul>
+</nav>
+<div class="quiz-container">
+  <div class="quiz-header">
+    <div class="quiz-subject">⚙️ TECHNICAL GENERAL</div>
+    <div class="progress-bar" style="flex:1;margin:0 1rem;"><div class="progress-fill" id="quiz-progress-bar" style="width:0%"></div></div>
+    <div class="quiz-progress-text" id="quiz-qnum">Q 1 / 20</div>
+    <div class="timer" id="quiz-timer">1:00</div>
+  </div>
+  <div id="question-area"></div>
+  <div style="display:flex;justify-content:flex-end;margin-top:1rem;">
+    <button class="btn btn-primary" id="next-btn" style="display:none" onclick="quizEngine.next()">→ Next Question</button>
+  </div>
+</div>
+<footer><p>DGCA Prep 2026 · Technical General Quiz</p></footer>
+<script src="../js/main.js"></script>
+<script>
+const techQuestions = [
+  { question: "A stall occurs when:", options: ["Speed drops below Vs", "The critical angle of attack is exceeded", "The nose is pointing down", "Engine power is reduced"], correct: 1, explanation: "A stall occurs when the angle of attack (AoA) exceeds the critical AoA (~15-18° for most aerofoils). The boundary layer separates, lift drops dramatically. Stall can occur at ANY speed and ANY attitude — it is always AoA-dependent, never speed-dependent." },
+  { question: "Induced drag is caused by:", options: ["Skin friction on the airframe", "Wingtip vortices as a by-product of lift", "Engine exhaust", "Landing gear drag"], correct: 1, explanation: "Induced drag is an unavoidable by-product of lift generation, caused by the pressure differential between upper and lower wing surfaces creating wingtip vortices. It is inversely proportional to V² — decreases as speed increases. Profile drag increases with V²." },
+  { question: "Load factor in a 60° banked level turn is:", options: ["1.0 g", "1.41 g", "2.0 g", "3.0 g"], correct: 2, explanation: "Load factor n = 1/cos(bank angle). At 60°: n = 1/cos(60°) = 1/0.5 = 2.0g. This means the aircraft structure and occupants experience twice normal gravity. The stall speed also increases: Vs(banked) = Vs × √n = Vs × √2 ≈ 1.41 × Vs at 60°." },
+  { question: "The correct sequence of the four-stroke piston engine cycle is:", options: ["Compression, Induction, Power, Exhaust", "Induction, Compression, Power, Exhaust", "Power, Induction, Compression, Exhaust", "Induction, Power, Compression, Exhaust"], correct: 1, explanation: "Four-stroke cycle: 1) INDUCTION (piston down, inlet valve open, mixture drawn in), 2) COMPRESSION (both valves closed, piston up, mixture compressed), 3) POWER (spark fires, combustion, piston down — power stroke), 4) EXHAUST (exhaust valve open, piston up, gases expelled)." },
+  { question: "Why do aircraft have dual ignition systems (two magnetos, two plugs per cylinder)?", options: ["To increase engine power", "To improve fuel efficiency", "For safety redundancy and better combustion", "Required for high-altitude operation only"], correct: 2, explanation: "Dual ignition provides: 1) Safety redundancy — engine continues on one magneto if one fails; 2) Better combustion efficiency — twin flame fronts mean more complete burning of mixture, slightly more power. Magnetos are self-contained and don't need battery — critical safety feature." },
+  { question: "The Airspeed Indicator (ASI) measures:", options: ["True airspeed", "Groundspeed", "Dynamic pressure (pitot minus static)", "Static pressure only"], correct: 2, explanation: "The ASI measures DYNAMIC pressure = Pitot pressure minus Static pressure. This gives Indicated Airspeed (IAS). IAS must then be corrected for: instrument/position error → CAS; compressibility → EAS; density (altitude and temperature) → TAS." },
+  { question: "Which gyroscopic instrument has a horizontal gyro axis?", options: ["Attitude Indicator", "Direction Indicator (DI)", "Turn Coordinator", "Vertical Speed Indicator"], correct: 1, explanation: "The Direction Indicator (DI / Heading Indicator) has a horizontal gyro axis. It uses gyroscopic rigidity to maintain a fixed direction reference. It must be aligned with the magnetic compass every 10-15 minutes due to apparent wander (precession from Earth's rotation)." },
+  { question: "A turbofan engine differs from a turbojet in that it:", options: ["Has no compressor", "Has a large fan that bypasses the core, greatly improving fuel efficiency", "Only works at low speeds", "Uses piston-based compression"], correct: 1, explanation: "A turbofan has a large fan stage at the front. A portion of air bypasses the core (combustion section) entirely. High bypass ratio engines (LEAP, GE90, Trent) bypass 8–12 times more air than goes through the core. This dramatically improves fuel efficiency and reduces noise." },
+  { question: "Pascal's Law, the principle behind hydraulic systems, states:", options: ["Pressure in a fluid decreases with depth", "Pressure applied to confined fluid is transmitted equally in all directions", "Fluid always flows from high to low pressure", "Force equals mass times acceleration"], correct: 1, explanation: "Pascal's Law: Pressure applied to a confined incompressible fluid is transmitted equally in all directions. This allows hydraulic systems to amplify force: a small piston exerting moderate force can move a much larger piston with great force (proportional to area ratio)." },
+  { question: "The DALR (Dry Adiabatic Lapse Rate) is:", options: ["1°C per 1000 ft", "2°C per 1000 ft", "3°C per 1000 ft", "4°C per 1000 ft"], correct: 2, explanation: "DALR = 3°C per 1000 ft (9.8°C per 1000 m). This is the rate at which unsaturated (dry) rising air cools. SALR (Saturated ALR) ≈ 1.5°C/1000 ft (varies). ELR > DALR → unstable atmosphere → convection, CBs." },
+  { question: "AVGAS 100LL is identified by its colour:", options: ["Red", "Green", "Blue", "Clear/straw"], correct: 2, explanation: "AVGAS 100LL is coloured BLUE (low lead content). Regular AVGAS 80/87 is red. Jet A-1 (turbine fuel/kerosene) is clear or light straw coloured. Colour coding prevents misfuelling — critical safety measure." },
+  { question: "Pressure altitude is:", options: ["Altitude shown on altimeter set to QNH", "Altitude when altimeter is set to 1013.25 hPa", "True altitude above terrain", "Density corrected altitude"], correct: 1, explanation: "Pressure Altitude = indicated altitude when the altimeter subscale is set to 1013.25 hPa (QNE). It is used for performance calculations and flight level separation. Density Altitude = Pressure Altitude corrected for non-standard temperature." },
+  { question: "The Time of Useful Consciousness (TUC) at 25,000 ft is approximately:", options: ["30 minutes", "10–15 minutes", "3–5 minutes", "30 seconds"], correct: 2, explanation: "TUC at 25,000 ft ≈ 3–5 minutes. At 30,000 ft ≈ 1–2 minutes. At 40,000 ft ≈ 15 seconds. TUC is the time available to take corrective action (donning oxygen, descending) before incapacitation from hypoxia. Cabin altitude safety limit for passengers is 10,000 ft." },
+  { question: "Dihedral in a wing provides:", options: ["Directional (yaw) stability", "Lateral (roll) stability", "Longitudinal (pitch) stability", "Reduced induced drag"], correct: 1, explanation: "Dihedral (wing tips higher than root) provides lateral stability — resistance to rolling and the tendency to return to wings-level after a disturbance. When one wing drops, it generates more lift than the raised wing, restoring level flight. It is a passive stability mechanism." },
+  { question: "What is Vx?", options: ["Maximum structural cruise speed", "Best rate of climb speed (maximum altitude gain per unit TIME)", "Best angle of climb speed (maximum altitude gain per unit DISTANCE)", "Maneuvering speed"], correct: 2, explanation: "Vx = Best Angle of Climb: gives the most altitude gained per unit of DISTANCE — for obstacle clearance after takeoff. Vy = Best Rate of Climb: most altitude per unit of TIME. As altitude increases, Vx and Vy converge at the absolute ceiling." },
+  { question: "Pneumatic de-icer boots work by:", options: ["Heating the leading edge continuously", "Inflating and deflating rubber strips to break off ice", "Spraying glycol fluid over the wing surface", "Using hot engine exhaust over wing surfaces"], correct: 1, explanation: "Pneumatic de-icer boots are rubber membranes bonded to the leading edges. They are INFLATED (using engine bleed air or a pneumatic pump) periodically to break ice that has formed, then DEFLATED to return to aerodynamic shape. Used on turboprops (ATR72, Q400). NOT the same as hot air anti-icing." },
+  { question: "A turbine engine's thrust decreases as aircraft speed increases because:", options: ["Compressor efficiency falls at speed", "Mass airflow decreases proportionally to speed increase", "The velocity difference between exhaust and intake (ΔV) decreases", "Fuel consumption reduces automatically"], correct: 2, explanation: "Net thrust F = ṁ × (Ve − Vi). As aircraft speed (TAS) increases, inlet velocity Vi increases, reducing the (Ve − Vi) differential. Additionally, increased ram pressure increases intake air temperature, reducing mass flow. Result: less net thrust at higher speeds (but more efficient in some regimes)." },
+  { question: "What is RVSM?", options: ["Radar Vector Separation Minimums", "Reduced Vertical Separation Minima — 1000 ft between FL290–FL410", "Required VHF Separation Monitoring", "Radio-controlled Vertical Speed Meter"], correct: 1, explanation: "RVSM = Reduced Vertical Separation Minima. Between FL290 and FL410, aircraft meeting RVSM standards maintain 1000 ft vertical separation (instead of 2000 ft). Requires accurate altimetry and autopilot. Approved aircraft carry RVSM approval on AOC. Doubles available flight levels in the busiest airspace." },
+  { question: "Which condition is most likely to cause carburettor icing?", options: ["High altitude, low humidity, cold temperature", "Low altitude, high humidity, +15°C ambient temperature", "High altitude, low humidity, hot temperature", "Desert conditions, 35°C, dry air"], correct: 1, explanation: "Carburettor icing risk is HIGHEST at low altitudes with high humidity and moderate temperatures (+5°C to +20°C ambient). The venturi effect and fuel evaporation cool the carburettor throat 20-30°C below ambient — perfect for ice formation. Dry desert air has insufficient moisture for carb ice." },
+  { question: "The flap type that increases BOTH lift AND wing area is:", options: ["Plain flap", "Split flap", "Slotted flap", "Fowler flap"], correct: 3, explanation: "Fowler flaps extend rearward AND downward, increasing wing AREA and CAMBER. They produce the most lift increase of all flap types. Slotted flaps reenergize the boundary layer through slots. Plain and split flaps only change camber. Fowler flaps are used on most commercial aircraft." }
+];
+startQuiz('Technical General', techQuestions);
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Air Regulations Quiz | DGCA Prep 2026</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="nav-logo"><span class="logo-icon">✈</span> DGCA PREP</a>
+  <ul class="nav-links">
+    <li><a href="../subjects/regulations.html">Air Regs</a></li>
+    <li><a href="quiz-home.html">🎯 All Tests</a></li>
+  </ul>
+</nav>
+<div class="quiz-container">
+  <div class="quiz-header">
+    <div class="quiz-subject">📋 AIR REGULATIONS</div>
+    <div class="progress-bar" style="flex:1;margin:0 1rem;"><div class="progress-fill" id="quiz-progress-bar" style="width:0%"></div></div>
+    <div class="quiz-progress-text" id="quiz-qnum">Q 1 / 20</div>
+    <div class="timer" id="quiz-timer">1:00</div>
+  </div>
+  <div id="question-area"></div>
+  <div style="display:flex;justify-content:flex-end;margin-top:1rem;">
+    <button class="btn btn-primary" id="next-btn" style="display:none" onclick="quizEngine.next()">→ Next Question</button>
+  </div>
+</div>
+<footer><p>DGCA Prep 2026 · Air Regulations Quiz</p></footer>
+<script src="../js/main.js"></script>
+<script>
+const regsQuestions = [
+  { question: "ICAO was founded by which international agreement?", options: ["Paris Convention 1919", "Chicago Convention 1944", "Tokyo Convention 1963", "Montreal Convention 1999"], correct: 1, explanation: "ICAO was established by the Convention on International Civil Aviation signed in Chicago in December 1944 (Chicago Convention). ICAO headquarters is in Montreal, Canada. India ratified it in 1946." },
+  { question: "ICAO Annex 13 covers:", options: ["Personnel Licensing", "Aerodromes", "Aircraft Accident Investigation", "Rules of the Air"], correct: 2, explanation: "Annex 13 covers Aircraft Accident and Incident Investigation. The purpose of investigation under Annex 13 is accident PREVENTION, not to apportion blame. Annex 1 = Personnel Licensing; Annex 2 = Rules of the Air; Annex 14 = Aerodromes." },
+  { question: "The Indian aircraft registration prefix is:", options: ["IN-", "VT-", "IA-", "9W-"], correct: 1, explanation: "Indian civil aircraft are registered with the prefix VT- (e.g., VT-ANK). This is the ICAO nationality mark for India, assigned under the Chicago Convention. 9W was used for Jet Airways, but VT- is the national prefix." },
+  { question: "Two aircraft converging at the same altitude — which has right of way?", options: ["The faster aircraft", "The aircraft on the left", "The aircraft on the right", "The aircraft with higher MTOW"], correct: 2, explanation: "When two powered aircraft of the same category converge at approximately the same altitude, the aircraft on the RIGHT has the right of way, and the other aircraft shall give way (turn right). This is a fundamental rule of the air from ICAO Annex 2." },
+  { question: "The minimum age to obtain a CPL in India is:", options: ["16 years", "17 years", "18 years", "21 years"], correct: 2, explanation: "The minimum age for a CPL (Commercial Pilot Licence) in India is 18 years. SPL = 16 years, PPL = 17 years, CPL = 18 years, ATPL = 21 years. A Class 1 Medical Certificate is required for CPL." },
+  { question: "The total minimum flying hours required for CPL in India is:", options: ["100 hours", "150 hours", "200 hours", "250 hours"], correct: 2, explanation: "CPL requires a minimum of 200 flying hours total, including 100 hours PIC, 50 hours cross-country PIC, 10 hours night, 20 hours instrument. This meets ICAO Annex 1 minimum standards as implemented by DGCA." },
+  { question: "The validity period of passed DGCA CPL ground exams is:", options: ["2 years", "3 years", "5 years", "Permanent"], correct: 2, explanation: "DGCA CPL ground exam passes are valid for 5 years from the date of passing. All requirements (other exams, flying hours, skill test) must be completed within this 5-year window to obtain the CPL." },
+  { question: "Minimum rest required before a flight duty period for a commercial pilot in India is:", options: ["6 hours", "8 hours", "10 hours", "12 hours"], correct: 2, explanation: "Per CAR Section 7, the minimum rest before any Flight Duty Period is 10 hours (12 hours for extended operations with augmented crew). Weekly rest requires 36 consecutive hours including two local nights." },
+  { question: "Light gun signal — Steady RED to an aircraft in flight means:", options: ["Cleared to land", "Go around — airport unsafe, do not land", "Give way and continue circling", "Emergency on runway"], correct: 2, explanation: "Steady RED to an aircraft in FLIGHT means: 'Give way to other aircraft and continue circling.' (Not cleared to land). Flashing RED in flight means airport unsafe, do not land. Steady GREEN in flight = cleared to land." },
+  { question: "The emergency phase ALERFA (Alert Phase) is declared when:", options: ["Aircraft is 10 minutes late", "Uncertainty exists about safety of aircraft (30 min overdue)", "Aircraft has declared a MAYDAY", "Aircraft is confirmed missing"], correct: 1, explanation: "INCERFA (Uncertainty) → declared when aircraft is 30 minutes overdue or communication is lost. ALERFA (Alert) → when apprehension about safety exists, overdue with bad weather, pilot reported difficulty. DETRESFA (Distress) → fuel exhausted, aircraft confirmed in difficulty or missing." },
+  { question: "What is the minimum visibility in Class D controlled airspace below 10,000 ft for VFR flight?", options: ["1500m", "3000m", "5 km", "8 km"], correct: 2, explanation: "VMC minima in Class A–E airspace below 10,000 ft AMSL: Visibility 5 km; Cloud clearance: 1500m horizontally, 300m (1000 ft) vertically. At/above 10,000 ft: 8 km visibility, same cloud clearance." },
+  { question: "ICAO Annex 2 covers:", options: ["Airworthiness", "Rules of the Air", "Air Traffic Services", "Personnel Licensing"], correct: 1, explanation: "ICAO Annex 2 = Rules of the Air. This covers flight rules (VFR/IFR), right of way rules, flight plans, signals, and interception procedures. Annex 1 = Personnel Licensing; Annex 11 = ATC; Annex 8 = Airworthiness." },
+  { question: "For IFR cruising on a magnetic track of 135°, the correct flight level is:", options: ["FL 050 (odd)", "FL 060 (even)", "Any convenient level", "FL 100 (even)"], correct: 1, explanation: "Hemisphere rule: Magnetic track 180°–359° → EVEN flight levels (060, 080, 100...). Track 000°–179° → ODD FLs (050, 070, 090...). Track 135° is in the 090°–179° sector, so EVEN FLs are used → FL 060, FL 080, etc." },
+  { question: "Special VFR (SVFR) can only be conducted in:", options: ["Any controlled airspace", "A Control Zone (CTR) only", "Class G airspace", "Above the Transition Altitude"], correct: 1, explanation: "Special VFR clearance is only available within a Control Zone (CTR). It allows flight below normal VMC minima (minimum 1500m visibility, clear of cloud, can see the ground). It requires ATC clearance and is not available at night unless pilot is instrument rated." },
+  { question: "The maximum flight time for a commercial pilot in any 12-month period (calendar year) under CAR 7 is:", options: ["800 hours", "900 hours", "1000 hours", "1200 hours"], correct: 2, explanation: "Per CAR Section 7 (FTL): Maximum 1000 flight hours in any 12-month period (calendar year). In any 28 days: 100 hours. In any 7 days: 40 hours. In any single FDP: 8 hours (2 crew, short haul)." },
+  { question: "Which document is NOT required to be carried in an Indian aircraft?", options: ["Certificate of Registration", "Certificate of Airworthiness", "Certificate of Insurance", "Pilot's logbook"], correct: 3, explanation: "Aircraft documents required (IRTE+C): Insurance, Registration, C of A (airworthiness), Radio licence, plus Aircraft Flight Manual. The pilot's logbook is a personal document carried by the pilot, not an aircraft document. However, pilots must carry their licence and medical." },
+  { question: "A NOTAM is used to give notice of:", options: ["Permanent changes to AIP", "Temporary operational information affecting aviation safety", "Long-term route changes", "Aircraft type approvals"], correct: 1, explanation: "NOTAM (Notice to Airmen) provides temporary, time-critical information affecting the safety and regularity of flight: navaid outages, runway closures, temporary restricted areas, crane hazards, unusual aerial activities. Permanent changes go through the AIRAC (AIP amendment) cycle." },
+  { question: "India has how many Flight Information Regions (FIRs)?", options: ["2", "3", "4", "5"], correct: 2, explanation: "India has 4 FIRs: Mumbai FIR (VABB), Delhi FIR (VIDF), Kolkata FIR (VECF), and Chennai FIR (VOMF). Each FIR is responsible for Flight Information Service and Alerting Service within its boundaries." },
+  { question: "The purpose of accident investigation under ICAO Annex 13 is:", options: ["To prosecute responsible persons", "To determine criminal liability", "Prevention of accidents — not to apportion blame", "To calculate insurance liability"], correct: 2, explanation: "ICAO Annex 13 explicitly states: 'The sole objective of the investigation of an accident or incident shall be the prevention of accidents and incidents. It is not the purpose of this activity to apportion blame or liability.' This is fundamental to aviation safety culture." },
+  { question: "RTR(A) — Radio Telephony Restricted (Aeronautical) is now conducted by:", options: ["WPC Wing (Ministry of Communications)", "DGCA (from November 2025)", "AAI (Airports Authority of India)", "Ministry of Civil Aviation directly"], correct: 1, explanation: "From November 2025, RTR(A) examinations were transferred from the WPC (Wireless Planning & Coordination) Wing to DGCA. The examination is now conducted via the Pariksha portal. The RTR licence remains valid for life." }
+];
+startQuiz('Air Regulations', regsQuestions);
+</script>
+</body>
+</html>

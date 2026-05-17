@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RTR(A) | DGCA Prep 2026</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="nav-logo"><span class="logo-icon">✈</span> DGCA PREP</a>
+  <ul class="nav-links">
+    <li><a href="navigation.html">Navigation</a></li>
+    <li><a href="meteorology.html">Meteorology</a></li>
+    <li><a href="regulations.html">Air Regs</a></li>
+    <li><a href="technical.html">Technical</a></li>
+    <li><a href="technical-specific.html">Tech Specific</a></li>
+    <li><a href="rtr.html" class="active">RTR(A)</a></li>
+    <li><a href="../quiz/quiz-home.html">🎯 Mock Tests</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="../index.html">🏠 Home</a>
+  <a href="navigation.html">🧭 Navigation</a>
+</div>
+
+<div class="subject-page">
+  <div class="subject-hero" style="--subject-color:#ff6b35">
+    <div class="subject-hero-header">
+      <div class="subject-icon-big">📡</div>
+      <div class="subject-meta">
+        <h1>RTR(A) — Radio Telephony Restricted (Aeronautical)</h1>
+        <p>Standard phraseology, ATC procedures, emergency R/T, ICAO Doc 9432 — Now under DGCA (Nov 2025)</p>
+        <div class="subject-badges">
+          <span class="badge badge-orange">Now under DGCA</span>
+          <span class="badge badge-blue">Written + Practical</span>
+          <span class="badge badge-gold">Valid for Life</span>
+          <span class="badge badge-blue">ICAO Doc 9432</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+      <a href="../quiz/quiz-rtr.html" class="btn btn-primary" style="background:var(--accent2);">🎯 Take RTR Quiz</a>
+      <a href="../index.html" class="btn btn-outline">← All Subjects</a>
+    </div>
+  </div>
+
+  <div class="callout callout-warn" style="margin-bottom:1.5rem;">
+    <div class="callout-icon">📢</div>
+    <div><strong style="color:var(--gold);display:block;margin-bottom:0.3rem;">2025 Update — RTR(A) Now Under DGCA</strong>
+    From November 2025, RTR(A) examinations are conducted by DGCA via the Pariksha portal, replacing the previous WPC Wing process. The exam now includes a Written test and a Practical/Oral assessment. License is valid for life and mandatory for all pilots.</div>
+  </div>
+
+  <div class="chapters-container">
+    <div class="chapter-nav">
+      <div class="chapter-nav-title">Chapters</div>
+      <ul class="chapter-list" id="chapter-list"></ul>
+    </div>
+    <div class="chapter-content">
+      <div class="content-header">
+        <div class="content-title" id="content-title">Select a chapter</div>
+        <button class="btn btn-outline" onclick="markDone('rtr', currentChapter)" style="font-size:0.75rem;padding:0.4rem 0.8rem;">✓ Mark Done</button>
+      </div>
+      <div class="content-body" id="chapter-content"></div>
+    </div>
+  </div>
+</div>
+
+<footer><p>DGCA Prep 2026 · RTR(A) · Based on ICAO Doc 9432 & DGCA RTR Guidelines</p></footer>
+<script src="../js/main.js"></script>
+<script>
+chapters = [
+  {
+    title: "Chapter 1: RTR Exam — Structure & Requirements",
+    html: `
+      <h3>What is RTR(A)?</h3>
+      <p>The Radio Telephony Restricted (Aeronautical) licence authorises the holder to operate VHF/UHF aeronautical radio stations aboard aircraft. It is mandatory for all pilots operating in Indian airspace.</p>
+      <h3>Exam Structure (2026)</h3>
+      <table>
+        <tr><th>Component</th><th>Details</th></tr>
+        <tr><td>Written Test</td><td>Multiple choice — phraseology, procedures, regulations, R/T technique</td></tr>
+        <tr><td>Practical/Oral</td><td>Demonstrate actual R/T procedure, respond to ATC scenarios</td></tr>
+        <tr><td>Pass Mark</td><td>70% in written; satisfactory in practical</td></tr>
+        <tr><td>Conducted by</td><td>DGCA (via Pariksha portal — from Nov 2025)</td></tr>
+        <tr><td>Validity</td><td>Lifetime (no renewal required)</td></tr>
+      </table>
+      <h3>Key Reference</h3>
+      <ul>
+        <li>ICAO Doc 9432 — Manual of Radiotelephony</li>
+        <li>ICAO Annex 10 Vol II — Communication Procedures</li>
+        <li>AIP India — COM section</li>
+        <li>Indian Wireless Telegraphy Act, 1933</li>
+      </ul>
+      <div class="info-box">
+        <div class="info-label">📌 Why RTR is Needed</div>
+        Under the Indian Wireless Telegraphy Act 1933, a licence is required to operate any wireless transmitter in India — including aircraft VHF radios. RTR(A) is this licence for aeronautical use. Without it, flying solo or as PIC is not legally permitted.
+      </div>
+    `
+  },
+  {
+    title: "Chapter 2: Radio Principles & Frequencies",
+    html: `
+      <h3>Radio Wave Propagation</h3>
+      <ul>
+        <li><strong>VHF (118–136.975 MHz):</strong> Line of Sight (LoS) propagation. Used for all ATC communications in aviation. Range depends on altitude.</li>
+        <li><strong>UHF (225–400 MHz):</strong> Military aviation</li>
+        <li><strong>HF (2–30 MHz):</strong> Long-range, oceanic. Bounces off ionosphere.</li>
+      </ul>
+      <h3>Key Aviation Frequencies</h3>
+      <table>
+        <tr><th>Frequency</th><th>Purpose</th></tr>
+        <tr><td>121.5 MHz</td><td>International Distress & Emergency (Guard) — monitored 24/7</td></tr>
+        <tr><td>123.45 MHz</td><td>Air-to-air (pilot-to-pilot) communication</td></tr>
+        <tr><td>122.8 MHz</td><td>CTAF (common at uncontrolled aerodromes)</td></tr>
+        <tr><td>243.0 MHz</td><td>Military emergency (UHF guard)</td></tr>
+        <tr><td>108–117.95 MHz</td><td>VOR/ILS (navigation, not comms)</td></tr>
+      </table>
+      <h3>Channel Spacing</h3>
+      <ul>
+        <li>VHF aviation band: 118.000 to 136.975 MHz</li>
+        <li>Channel spacing: 25 kHz (legacy) and 8.33 kHz (Europe/mandated areas)</li>
+        <li>India uses 25 kHz spacing primarily</li>
+      </ul>
+      <h3>SELCAL — Selective Calling</h3>
+      <p>On long HF routes, SELCAL alerts the crew when ATC calls. Each aircraft has a unique 4-letter SELCAL code (e.g., HK-BL). Crew can monitor without wearing headsets continuously.</p>
+    `
+  },
+  {
+    title: "Chapter 3: Standard Phraseology — The Basics",
+    html: `
+      <h3>Why Standard Phraseology?</h3>
+      <p>Standard phraseology reduces ambiguity and miscommunication, which is a leading cause of aviation accidents. ICAO mandates specific words and phrases to be used in all aviation communications worldwide.</p>
+      <h3>Key Standard Words & Meanings</h3>
+      <table>
+        <tr><th>Word</th><th>Meaning</th></tr>
+        <tr><td>ACKNOWLEDGE</td><td>Let me know you have received and understood this message</td></tr>
+        <tr><td>AFFIRM</td><td>Yes (NOT "affirmative" — that is non-standard)</td></tr>
+        <tr><td>NEGATIVE</td><td>No; or permission not granted; or that is not correct</td></tr>
+        <tr><td>APPROVED</td><td>Permission for proposed action granted</td></tr>
+        <tr><td>CANCEL</td><td>Annul the previously transmitted clearance</td></tr>
+        <tr><td>CHECK</td><td>Examine a system or procedure (no answer required)</td></tr>
+        <tr><td>CLEARED</td><td>Authorised to proceed under conditions specified</td></tr>
+        <tr><td>CONFIRM</td><td>Have I correctly received [message]? Is [information] correct?</td></tr>
+        <tr><td>CONTACT</td><td>Establish communications with [unit]</td></tr>
+        <tr><td>CORRECT</td><td>True or accurate</td></tr>
+        <tr><td>DISREGARD</td><td>Ignore; consider that transmission not sent</td></tr>
+        <tr><td>GO AHEAD</td><td>Proceed with your message</td></tr>
+        <tr><td>HOW DO YOU READ</td><td>What is the readability of my transmission?</td></tr>
+        <tr><td>I SAY AGAIN</td><td>I am repeating for emphasis or due to difficulty</td></tr>
+        <tr><td>MAINTAIN</td><td>Continue in accordance with the condition specified</td></tr>
+        <tr><td>MONITOR</td><td>Listen out on [frequency]</td></tr>
+        <tr><td>NEGATIVE CONTACT</td><td>Unable to establish contact with [traffic/unit]</td></tr>
+        <tr><td>OUT</td><td>This exchange is now ended; no reply expected</td></tr>
+        <tr><td>OVER</td><td>Transmission complete, reply expected</td></tr>
+        <tr><td>READBACK</td><td>Repeat all, or specified part, of my message to me</td></tr>
+        <tr><td>REPORT</td><td>Pass requested information</td></tr>
+        <tr><td>REQUEST</td><td>I should like to know / obtain</td></tr>
+        <tr><td>ROGER</td><td>I have received all of your last transmission (not "yes/no")</td></tr>
+        <tr><td>SAY AGAIN</td><td>Repeat all or [part] of last transmission</td></tr>
+        <tr><td>SPEAK SLOWER</td><td>Reduce your rate of speech</td></tr>
+        <tr><td>STANDBY</td><td>Wait and I will call you</td></tr>
+        <tr><td>WILCO</td><td>I understand your message and will comply</td></tr>
+        <tr><td>WORDS TWICE</td><td>Communication difficult; send each word/group twice</td></tr>
+      </table>
+    `
+  },
+  {
+    title: "Chapter 4: The Phonetic Alphabet & Numbers",
+    html: `
+      <h3>ICAO Phonetic Alphabet — Must Know Perfectly</h3>
+      <table>
+        <tr><th>Letter</th><th>Word</th><th>Pronunciation</th></tr>
+        <tr><td>A</td><td>ALFA</td><td>AL-FAH</td></tr>
+        <tr><td>B</td><td>BRAVO</td><td>BRAH-VOH</td></tr>
+        <tr><td>C</td><td>CHARLIE</td><td>CHAR-LEE</td></tr>
+        <tr><td>D</td><td>DELTA</td><td>DELL-TAH</td></tr>
+        <tr><td>E</td><td>ECHO</td><td>ECK-OH</td></tr>
+        <tr><td>F</td><td>FOXTROT</td><td>FOKS-TROT</td></tr>
+        <tr><td>G</td><td>GOLF</td><td>GOLF</td></tr>
+        <tr><td>H</td><td>HOTEL</td><td>HOH-TEL</td></tr>
+        <tr><td>I</td><td>INDIA</td><td>IN-DEE-AH</td></tr>
+        <tr><td>J</td><td>JULIETT</td><td>JEW-LEE-ETT</td></tr>
+        <tr><td>K</td><td>KILO</td><td>KEY-LOH</td></tr>
+        <tr><td>L</td><td>LIMA</td><td>LEE-MAH</td></tr>
+        <tr><td>M</td><td>MIKE</td><td>MIKE</td></tr>
+        <tr><td>N</td><td>NOVEMBER</td><td>NO-VEM-BER</td></tr>
+        <tr><td>O</td><td>OSCAR</td><td>OSS-CAR</td></tr>
+        <tr><td>P</td><td>PAPA</td><td>PAH-PAH</td></tr>
+        <tr><td>Q</td><td>QUEBEC</td><td>KEH-BECK</td></tr>
+        <tr><td>R</td><td>ROMEO</td><td>ROW-ME-OH</td></tr>
+        <tr><td>S</td><td>SIERRA</td><td>SEE-AIR-RAH</td></tr>
+        <tr><td>T</td><td>TANGO</td><td>TANG-GO</td></tr>
+        <tr><td>U</td><td>UNIFORM</td><td>YOU-NEE-FORM</td></tr>
+        <tr><td>V</td><td>VICTOR</td><td>VIK-TAH</td></tr>
+        <tr><td>W</td><td>WHISKEY</td><td>WISS-KEY</td></tr>
+        <tr><td>X</td><td>X-RAY</td><td>ECKS-RAY</td></tr>
+        <tr><td>Y</td><td>YANKEE</td><td>YANG-KEY</td></tr>
+        <tr><td>Z</td><td>ZULU</td><td>ZOO-LOO</td></tr>
+      </table>
+      <h3>Number Pronunciation</h3>
+      <table>
+        <tr><th>Digit</th><th>Pronunciation</th></tr>
+        <tr><td>0</td><td>ZE-RO</td></tr>
+        <tr><td>1</td><td>WUN</td></tr>
+        <tr><td>2</td><td>TOO</td></tr>
+        <tr><td>3</td><td>TREE</td></tr>
+        <tr><td>4</td><td>FOW-ER</td></tr>
+        <tr><td>5</td><td>FIFE</td></tr>
+        <tr><td>6</td><td>SIX</td></tr>
+        <tr><td>7</td><td>SEV-EN</td></tr>
+        <tr><td>8</td><td>AIT</td></tr>
+        <tr><td>9</td><td>NIN-ER</td></tr>
+        <tr><td>Decimal</td><td>DAY-SEE-MAL</td></tr>
+        <tr><td>Hundred</td><td>HUN-DRED</td></tr>
+        <tr><td>Thousand</td><td>TOU-SAND</td></tr>
+      </table>
+      <div class="info-box">
+        <div class="info-label">📌 Number Rules</div>
+        Headings, radials, bearings: spoken digit by digit → "Heading TWO SEVEN ZERO"<br>
+        Altitudes/FLs: "FL TWO FIVE ZERO" or "TEN TOU-SAND feet"<br>
+        Frequencies: "ONE TOO WUN DECIMAL FIFE"<br>
+        Speeds: "TWO FIFE ZERO knots"
+      </div>
+    `
+  },
+  {
+    title: "Chapter 5: ATC Communication — Full Sequence",
+    html: `
+      <h3>Message Format</h3>
+      <p>Every R/T transmission follows: <strong>Who you are calling → Who you are → Your message</strong></p>
+      <div class="formula-box">
+        <div class="formula-title">Standard Call Format</div>
+        [Station called] + [Your callsign] + [Message]<br><br>
+        Example:<br>
+        "DELHI GROUND, INDIGO SIX ECHO JULIET, AT BAY CHARLIE WUN, REQUEST START-UP AND PUSH-BACK"
+      </div>
+      <h3>Full Flight Sequence — VFR Local</h3>
+      <ol style="color:var(--text-muted);font-size:0.88rem;line-height:2;">
+        <li><strong>ATIS:</strong> Listen, note information letter (e.g., "Information Delta")</li>
+        <li><strong>Clearance Delivery:</strong> Request IFR clearance if applicable</li>
+        <li><strong>Ground:</strong> Request pushback / startup → taxi clearance → read back runway and holding point</li>
+        <li><strong>Tower:</strong> Report ready at holding point → receive takeoff clearance → read back</li>
+        <li><strong>Departure/Radar:</strong> Check-in with assigned squawk, climb clearance</li>
+        <li><strong>En-Route (Approach Control / FIR):</strong> Position reports, altitude changes</li>
+        <li><strong>Approach:</strong> Descent, approach type request, transition altitude</li>
+        <li><strong>Tower:</strong> Landing clearance, vacate instruction</li>
+        <li><strong>Ground:</strong> Taxi to stand</li>
+      </ol>
+      <h3>Readback Requirements</h3>
+      <p>The following MUST always be read back:</p>
+      <ul>
+        <li>ATC route clearances</li>
+        <li>Clearances to enter, land on, take off from, hold short, cross, backtrack runway</li>
+        <li>Runway in use, altimeter settings, SSR codes, level instructions</li>
+        <li>Heading and speed instructions, transition level</li>
+      </ul>
+    `
+  },
+  {
+    title: "Chapter 6: Emergency R/T — MAYDAY & PAN PAN",
+    html: `
+      <h3>Distress — MAYDAY</h3>
+      <p>Used when aircraft is in grave and imminent danger and requires IMMEDIATE assistance.</p>
+      <div class="formula-box">
+        <div class="formula-title">MAYDAY Call Format</div>
+        MAYDAY MAYDAY MAYDAY<br>
+        [Station called / ALL STATIONS]<br>
+        MAYDAY [Aircraft callsign]<br>
+        Nature of emergency<br>
+        Position<br>
+        Altitude/Level<br>
+        Heading<br>
+        Speed<br>
+        Pilot's intentions<br>
+        Other relevant information (POB, fuel remaining, etc.)<br><br>
+        Example:<br>
+        "MAYDAY MAYDAY MAYDAY<br>
+        DELHI APPROACH<br>
+        MAYDAY INDIGO SIX ECHO JULIET<br>
+        ENGINE FAILURE<br>
+        POSITION TWENTY MILES NORTH DELHI<br>
+        ALTITUDE FIVE THOUSAND FEET<br>
+        HEADING TWO-ONE-ZERO<br>
+        SPEED ONE FIFE ZERO KNOTS<br>
+        REQUESTING IMMEDIATE RETURN TO DELHI<br>
+        SOULS ON BOARD TWO, FUEL THIRTY MINUTES<br>
+        OVER"
+      </div>
+      <h3>Urgency — PAN PAN</h3>
+      <p>Used for an urgent situation which requires assistance but is NOT immediately life-threatening (e.g., medical case, equipment failure, lost).</p>
+      <div class="formula-box">
+        <div class="formula-title">PAN PAN Call Format</div>
+        PAN PAN PAN PAN PAN PAN<br>
+        [Station / ALL STATIONS]<br>
+        PAN PAN [Callsign]<br>
+        Nature of urgency<br>
+        Position, level, heading, intentions<br><br>
+        Example: "PAN PAN PAN PAN PAN PAN<br>
+        ALL STATIONS<br>
+        PAN PAN ALPHA BRAVO CHARLIE<br>
+        MEDICAL EMERGENCY ON BOARD<br>
+        POSITION TWO ZERO MILES SOUTH MUMBAI..."
+      </div>
+      <h3>Emergency Frequencies</h3>
+      <ul>
+        <li><strong>121.5 MHz:</strong> International Aeronautical Emergency (Guard) — ALWAYS monitored</li>
+        <li>Squawk <strong>7700</strong> for general emergency</li>
+        <li>Cancel MAYDAY: "INDIGO SIX ECHO JULIET CANCEL MAYDAY"</li>
+      </ul>
+    `
+  },
+  {
+    title: "Chapter 7: Position Reports & IFR Procedures",
+    html: `
+      <h3>Position Report — Mandatory Elements</h3>
+      <div class="formula-box">
+        <div class="formula-title">Standard Position Report</div>
+        [Callsign] POSITION [Fix] AT [Time] [Level] ESTIMATING [Next Fix] AT [Time] NEXT [Fix after]<br><br>
+        Example:<br>
+        "MUMBAI CONTROL, INDIGO SIX ECHO JULIET<br>
+        POSITION GANDO AT ZERO FOUR THREE ZERO<br>
+        FLIGHT LEVEL TWO FIVE ZERO<br>
+        ESTIMATING LAKSI AT ZERO FIVE ZERO WUN<br>
+        NEXT AKOSI<br>
+        OVER"
+      </div>
+      <h3>Altitude Clearances — Readback</h3>
+      <ul>
+        <li>"CLIMB TO AND MAINTAIN FLIGHT LEVEL THREE FIFE ZERO" → Readback exactly: "Climb to and maintain FL350, [callsign]"</li>
+        <li>"DESCEND TO AND MAINTAIN ALTITUDE SIX TOU-SAND FEET QNH WUN ZERO WUN TREE" → Full readback including QNH</li>
+        <li>"REPORT PASSING FLIGHT LEVEL TWO WUN ZERO" → "Wilco, [callsign]"</li>
+      </ul>
+      <h3>Runway Instructions — Mandatory Readback</h3>
+      <ul>
+        <li>"RUNWAY TWO EIGHT LEFT, CLEARED FOR TAKEOFF" → "Runway Two Eight Left, Cleared for Takeoff, [Callsign]"</li>
+        <li>"LINE UP AND WAIT RUNWAY TWO EIGHT LEFT" → Full readback</li>
+        <li>"HOLD SHORT OF RUNWAY ONE ZERO" → Full readback</li>
+      </ul>
+      <div class="warning-box">
+        <div class="warn-label">⚠️ Never Omit Runway Readbacks</div>
+        Runway incursions (entering an active runway without clearance) are a top cause of fatal accidents. ALWAYS read back runway instructions. If in doubt, request clarification before proceeding.
+      </div>
+    `
+  },
+  {
+    title: "Chapter 8: ATIS, Squawk Codes & Radio Failure",
+    html: `
+      <h3>ATIS — Automatic Terminal Information Service</h3>
+      <ul>
+        <li>Pre-recorded aerodrome information broadcast on a dedicated VHF frequency</li>
+        <li>Updated hourly (or whenever significant change)</li>
+        <li>Each update assigned a letter: Alpha, Bravo, Charlie... then back to Alpha after Zulu</li>
+        <li>Pilot must acknowledge: "Information Echo received" or "With Echo"</li>
+      </ul>
+      <h3>Typical ATIS Content</h3>
+      <div class="formula-box">
+        <div class="formula-title">ATIS Example — VIDP (Delhi)</div>
+        "DELHI INFORMATION ECHO<br>
+        TIME ZERO EIGHT THIRTY ZULU<br>
+        RUNWAY IN USE TWO EIGHT LEFT DEPARTURES, TWO EIGHT RIGHT ARRIVALS<br>
+        WIND TWO SEVEN ZERO DEGREES ONE FIVE KNOTS<br>
+        VISIBILITY ONE ZERO KM OR MORE<br>
+        CLOUD SCATTERED TWO TOU-SAND FEET<br>
+        TEMPERATURE TWO SIX, DEWPOINT ONE TREE<br>
+        QNH WUN ZERO WUN TREE<br>
+        ACKNOWLEDGE RECEIPT OF INFORMATION ECHO ON INITIAL CONTACT WITH DELHI ATC<br>
+        END OF INFORMATION ECHO"
+      </div>
+      <h3>Transponder (SSR) Squawk Codes</h3>
+      <table>
+        <tr><th>Code</th><th>Meaning</th></tr>
+        <tr><td>7700</td><td>Emergency — declare immediately</td></tr>
+        <tr><td>7600</td><td>Radio failure (NORDO)</td></tr>
+        <tr><td>7500</td><td>Unlawful interference / Hijack (never test this!)</td></tr>
+        <tr><td>2000</td><td>Entering controlled from uncontrolled airspace</td></tr>
+        <tr><td>0000</td><td>Not allocated / not to be used</td></tr>
+      </table>
+      <h3>Radio Failure Procedure</h3>
+      <ul>
+        <li>Squawk <strong>7600</strong> immediately</li>
+        <li>Try all frequencies: last ATC, guard (121.5), alternate</li>
+        <li>Continue on filed flight plan route/level</li>
+        <li>At destination: arrive at ETA from flight plan; enter CTR; watch for light signals</li>
+        <li>Rock wings to acknowledge light gun (day) / Flash landing lights (night)</li>
+      </ul>
+    `
+  }
+];
+
+const list = document.getElementById('chapter-list');
+chapters.forEach((ch, i) => {
+  const li = document.createElement('li');
+  li.className = 'chapter-item';
+  li.id = 'chap-nav-' + i;
+  li.innerHTML = `<span class="chapter-num">${String(i+1).padStart(2,'0')}</span>${ch.title.replace(/^Chapter \d+: /, '')}`;
+  li.onclick = () => loadChapter(i);
+  list.appendChild(li);
+});
+loadChapter(0);
+</script>
+</body>
+</html>

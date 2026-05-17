@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DGCA Prep | CPL Ground School 2026</title>
+  <meta name="description" content="Complete DGCA CPL exam preparation for all 5 subjects + RTR. Based on R.K. Bali, Oxford Aviation, I.C. Joshi. Free study material and mock tests.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈</text></svg>">
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <span class="logo-icon">✈</span> DGCA PREP
+  </a>
+  <ul class="nav-links">
+    <li><a href="subjects/navigation.html">Navigation</a></li>
+    <li><a href="subjects/meteorology.html">Meteorology</a></li>
+    <li><a href="subjects/regulations.html">Air Regs</a></li>
+    <li><a href="subjects/technical.html">Technical</a></li>
+    <li><a href="subjects/technical-specific.html">Tech Specific</a></li>
+    <li><a href="subjects/rtr.html">RTR(A)</a></li>
+    <li><a href="quiz/quiz-home.html">🎯 Mock Tests</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="subjects/navigation.html">✈ Air Navigation</a>
+  <a href="subjects/meteorology.html">🌤 Meteorology</a>
+  <a href="subjects/regulations.html">📋 Air Regulations</a>
+  <a href="subjects/technical.html">⚙️ Technical General</a>
+  <a href="subjects/technical-specific.html">🛩 Tech Specific</a>
+  <a href="subjects/rtr.html">📡 RTR(A)</a>
+  <a href="quiz/quiz-home.html">🎯 Mock Tests</a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🛫 DGCA CPL Ground School 2026</div>
+  <h1>Your Path to<br>Commercial Wings</h1>
+  <p class="hero-sub">Complete theory preparation for all 5 DGCA subjects + RTR(A). Based on R.K. Bali, Oxford Aviation Academy manuals & I.C. Joshi — aligned with the 2026 DGCA syllabus.</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">5+1</div>
+      <div class="stat-label">Subjects</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">400+</div>
+      <div class="stat-label">MCQ Questions</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">70%</div>
+      <div class="stat-label">Pass Mark</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2026</div>
+      <div class="stat-label">Updated Syllabus</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+    <a href="#subjects" class="btn btn-primary">📚 Start Studying</a>
+    <a href="quiz/quiz-home.html" class="btn btn-outline">🎯 Take Mock Test</a>
+  </div>
+</div>
+
+<div class="runway"></div>
+
+<!-- PROGRESS DASHBOARD -->
+<div class="section" id="progress-section">
+  <div class="section-title">Your Progress</div>
+  <div class="section-heading">Study Dashboard</div>
+  <div class="progress-section">
+    <div class="progress-header">
+      <span class="progress-title">Overall Completion</span>
+      <span class="progress-pct" id="overall-pct">0%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="overall-bar" style="width:0%"></div>
+    </div>
+    <div class="subject-progress-grid">
+      <div class="sub-prog">
+        <div class="sub-prog-label"><span>Air Navigation</span><span id="pct-nav">0%</span></div>
+        <div class="sub-prog-bar"><div class="sub-prog-fill" id="bar-nav" style="width:0%;background:linear-gradient(90deg,#00d4ff,#0099cc)"></div></div>
+      </div>
+      <div class="sub-prog">
+        <div class="sub-prog-label"><span>Meteorology</span><span id="pct-met">0%</span></div>
+        <div class="sub-prog-bar"><div class="sub-prog-fill" id="bar-met" style="width:0%;background:linear-gradient(90deg,#00ff88,#00cc66)"></div></div>
+      </div>
+      <div class="sub-prog">
+        <div class="sub-prog-label"><span>Air Regulations</span><span id="pct-regs">0%</span></div>
+        <div class="sub-prog-bar"><div class="sub-prog-fill" id="bar-regs" style="width:0%;background:linear-gradient(90deg,#ffd700,#cc9900)"></div></div>
+      </div>
+      <div class="sub-prog">
+        <div class="sub-prog-label"><span>Technical General</span><span id="pct-tech">0%</span></div>
+        <div class="sub-prog-bar"><div class="sub-prog-fill" id="bar-tech" style="width:0%;background:linear-gradient(90deg,#ff6b35,#cc4400)"></div></div>
+      </div>
+      <div class="sub-prog">
+        <div class="sub-prog-label"><span>RTR(A)</span><span id="pct-rtr">0%</span></div>
+        <div class="sub-prog-bar"><div class="sub-prog-fill" id="bar-rtr" style="width:0%;background:linear-gradient(90deg,#a855f7,#7c3aed)"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUBJECTS -->
+<div class="section" id="subjects">
+  <div class="section-title">Ground School Subjects</div>
+  <div class="section-heading">Choose a Subject to Study</div>
+
+  <div class="subject-grid">
+    <!-- Air Navigation -->
+    <a href="subjects/navigation.html" class="subject-card" style="--card-accent:#00d4ff">
+      <span class="card-icon">🧭</span>
+      <div class="card-code">SUBJECT 01 · CPL GROUND</div>
+      <div class="card-title">Air Navigation</div>
+      <div class="card-desc">Charts, dead reckoning, radio navigation, fuel planning, wind calculations, CRP-5 usage, ADF, VOR, ILS & GPS. Based on R.K. Bali Navigation & Oxford Manual 13.</div>
+      <div class="card-topics">
+        <span class="topic-tag">Earth & Great Circles</span>
+        <span class="topic-tag">Compass & Magnetism</span>
+        <span class="topic-tag">DR Navigation</span>
+        <span class="topic-tag">Radio Nav</span>
+        <span class="topic-tag">Fuel Planning</span>
+        <span class="topic-tag">CRP-5 / E6B</span>
+      </div>
+      <div class="card-actions">
+        <span class="btn btn-primary">Study →</span>
+        <span class="btn btn-outline">Mock Test</span>
+      </div>
+    </a>
+
+    <!-- Meteorology -->
+    <a href="subjects/meteorology.html" class="subject-card" style="--card-accent:#00ff88">
+      <span class="card-icon">🌤</span>
+      <div class="card-code">SUBJECT 02 · CPL GROUND</div>
+      <div class="card-title">Aviation Meteorology</div>
+      <div class="card-desc">Atmosphere, pressure, winds, clouds, icing, thunderstorms, Indian monsoon, METAR/TAF interpretation and aviation weather hazards. Based on R.K. Bali & I.C. Joshi Meteorology.</div>
+      <div class="card-topics">
+        <span class="topic-tag">Atmosphere Layers</span>
+        <span class="topic-tag">Pressure & Wind</span>
+        <span class="topic-tag">Clouds & Fog</span>
+        <span class="topic-tag">METAR / TAF</span>
+        <span class="topic-tag">Indian Monsoon</span>
+        <span class="topic-tag">Icing & Turbulence</span>
+      </div>
+      <div class="card-actions">
+        <span class="btn btn-primary">Study →</span>
+        <span class="btn btn-outline">Mock Test</span>
+      </div>
+    </a>
+
+    <!-- Air Regulations -->
+    <a href="subjects/regulations.html" class="subject-card" style="--card-accent:#ffd700">
+      <span class="card-icon">📋</span>
+      <div class="card-code">SUBJECT 03 · CPL GROUND</div>
+      <div class="card-title">Air Regulations</div>
+      <div class="card-desc">ICAO Annexes, Indian Aircraft Act, CAR Sections, ATC procedures, NOTAM, airspace classification, pilot licensing and medical requirements. Based on R.K. Bali Air Regulations.</div>
+      <div class="card-topics">
+        <span class="topic-tag">ICAO Standards</span>
+        <span class="topic-tag">Aircraft Rules India</span>
+        <span class="topic-tag">CAR Sections</span>
+        <span class="topic-tag">Airspace Classes</span>
+        <span class="topic-tag">Pilot Licensing</span>
+        <span class="topic-tag">Rules of Air</span>
+      </div>
+      <div class="card-actions">
+        <span class="btn btn-primary">Study →</span>
+        <span class="btn btn-outline">Mock Test</span>
+      </div>
+    </a>
+
+    <!-- Technical General -->
+    <a href="subjects/technical.html" class="subject-card" style="--card-accent:#ff6b35">
+      <span class="card-icon">⚙️</span>
+      <div class="card-code">SUBJECT 04 · CPL GROUND</div>
+      <div class="card-title">Technical General</div>
+      <div class="card-desc">Aerodynamics, aircraft systems, piston & turbine engines, instruments, electrical, hydraulics, pneumatics and airframe structures. Based on Oxford Manuals 1–4 & I.C. Joshi Technical.</div>
+      <div class="card-topics">
+        <span class="topic-tag">Aerodynamics</span>
+        <span class="topic-tag">Piston Engines</span>
+        <span class="topic-tag">Turbine Engines</span>
+        <span class="topic-tag">Instruments</span>
+        <span class="topic-tag">Hydraulics</span>
+        <span class="topic-tag">Electrics</span>
+      </div>
+      <div class="card-actions">
+        <span class="btn btn-primary">Study →</span>
+        <span class="btn btn-outline">Mock Test</span>
+      </div>
+    </a>
+
+    <!-- Technical Specific -->
+    <a href="subjects/technical-specific.html" class="subject-card" style="--card-accent:#a855f7">
+      <span class="card-icon">🛩</span>
+      <div class="card-code">SUBJECT 05 · CPL GROUND</div>
+      <div class="card-title">Technical Specific</div>
+      <div class="card-desc">Aircraft-type specific knowledge: Cessna 172/152 POH, limitations, checklists, performance charts, weight & balance, emergency procedures and airworthiness.</div>
+      <div class="card-topics">
+        <span class="topic-tag">Aircraft Limitations</span>
+        <span class="topic-tag">Performance Charts</span>
+        <span class="topic-tag">Weight & Balance</span>
+        <span class="topic-tag">Emergency Procs</span>
+        <span class="topic-tag">Checklists</span>
+        <span class="topic-tag">Airworthiness</span>
+      </div>
+      <div class="card-actions">
+        <span class="btn btn-primary">Study →</span>
+        <span class="btn btn-outline">Mock Test</span>
+      </div>
+    </a>
+
+    <!-- RTR -->
+    <a href="subjects/rtr.html" class="subject-card rtr-card" style="--card-accent:#ff6b35">
+      <div>
+        <span class="card-icon">📡</span>
+        <div class="card-code">RTR(A) · DGCA 2025+</div>
+        <div class="card-title">Radio Telephony Restricted (Aeronautical)</div>
+        <div class="card-desc">Now under DGCA (from Nov 2025). Covers standard phraseology, R/T procedures, frequency management, emergency calls (MAYDAY/PAN PAN), ATIS, ATC communications, and regulations under the Indian Wireless Telegraphy Act.</div>
+        <div class="card-topics">
+          <span class="topic-tag">Standard Phraseology</span>
+          <span class="topic-tag">MAYDAY / PAN PAN</span>
+          <span class="topic-tag">ATC Clearances</span>
+          <span class="topic-tag">ATIS</span>
+          <span class="topic-tag">Squawk Codes</span>
+          <span class="topic-tag">Wireless Act</span>
+        </div>
+        <div class="card-actions">
+          <span class="btn btn-danger">Study RTR →</span>
+          <span class="btn btn-outline">Mock Test</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:1rem;padding:1rem;background:rgba(255,107,53,0.04);border-radius:8px;border:1px solid rgba(255,107,53,0.15);">
+        <div style="font-family:'Orbitron',monospace;font-size:0.7rem;letter-spacing:2px;color:#ff6b35;text-transform:uppercase;">Key RTR Info 2026</div>
+        <div style="font-size:0.82rem;color:var(--text-muted);line-height:1.7;">
+          🔹 RTR(A) now conducted by <strong style="color:var(--text)">DGCA</strong> (transferred from WPC, Nov 2025)<br>
+          🔹 Exam via <strong style="color:var(--text)">Pariksha portal</strong><br>
+          🔹 Written + Practical assessment<br>
+          🔹 Mandatory for all CPL holders<br>
+          🔹 Valid for <strong style="color:var(--text)">life</strong> (no renewal)
+        </div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- EXAM INFO -->
+<div class="section">
+  <div class="section-title">Exam Information</div>
+  <div class="section-heading">DGCA CPL Exam Pattern 2026</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin-bottom:2rem;">
+    <div class="progress-section">
+      <div style="font-family:'Orbitron',monospace;font-size:0.8rem;color:var(--accent);margin-bottom:1rem;">📊 Exam Pattern</div>
+      <table>
+        <tr><th>Subject</th><th>Qs</th><th>Time</th><th>Pass</th></tr>
+        <tr><td>Air Navigation</td><td>60</td><td>2 hrs</td><td>70%</td></tr>
+        <tr><td>Meteorology</td><td>50</td><td>90 min</td><td>70%</td></tr>
+        <tr><td>Air Regulations</td><td>50</td><td>90 min</td><td>70%</td></tr>
+        <tr><td>Technical General</td><td>50</td><td>90 min</td><td>70%</td></tr>
+        <tr><td>Tech Specific</td><td>40</td><td>60 min</td><td>70%</td></tr>
+        <tr><td>RTR(A)</td><td>Written+Practical</td><td>—</td><td>70%</td></tr>
+      </table>
+    </div>
+    <div class="progress-section">
+      <div style="font-family:'Orbitron',monospace;font-size:0.8rem;color:var(--gold);margin-bottom:1rem;">⚠️ Important Rules</div>
+      <div style="font-size:0.84rem;color:var(--text-muted);line-height:1.9;">
+        ✦ Minimum <strong style="color:var(--text)">70%</strong> in each subject individually<br>
+        ✦ <strong style="color:var(--text)">No negative marking</strong> in current pattern<br>
+        ✦ CBT at authorized centers only (no home)<br>
+        ✦ Valid for <strong style="color:var(--text)">5 years</strong> from date of passing<br>
+        ✦ Minimum <strong style="color:var(--text)">42 days</strong> gap between reattempts<br>
+        ✦ Register via <strong style="color:var(--text)">Pariksha.dgca.gov.in</strong><br>
+        ✦ Computer number mandatory before booking
+      </div>
+    </div>
+    <div class="progress-section">
+      <div style="font-family:'Orbitron',monospace;font-size:0.8rem;color:var(--success);margin-bottom:1rem;">📚 Recommended Books</div>
+      <div style="font-size:0.84rem;color:var(--text-muted);line-height:1.9;">
+        <strong style="color:var(--text)">Navigation:</strong> R.K. Bali + Oxford Manual 13<br>
+        <strong style="color:var(--text)">Meteorology:</strong> R.K. Bali + I.C. Joshi + Oxford M9<br>
+        <strong style="color:var(--text)">Air Regulations:</strong> R.K. Bali + DGCA CARs (free PDF)<br>
+        <strong style="color:var(--text)">Tech General:</strong> Oxford M1–M4 + I.C. Joshi<br>
+        <strong style="color:var(--text)">Tech Specific:</strong> Aircraft POH / Flight Manual<br>
+        <strong style="color:var(--text)">RTR(A):</strong> ICAO Doc 9432 + WPC/DGCA guide
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUICK TIPS -->
+<div class="section">
+  <div class="section-title">Study Strategy</div>
+  <div class="section-heading">How to Clear on First Attempt</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;">
+    <div class="callout callout-info">
+      <div class="callout-icon">📐</div>
+      <div><strong style="color:var(--text);display:block;margin-bottom:0.3rem;">Master Navigation Calculations</strong>
+      Practice CRP-5/E6B daily. TSD problems, WCA, fuel planning need speed + accuracy. Target 40 mins for all nav calculations.</div>
+    </div>
+    <div class="callout callout-warn">
+      <div class="callout-icon">🌧</div>
+      <div><strong style="color:var(--text);display:block;margin-bottom:0.3rem;">Decode METAR / TAF</strong>
+      Practice reading real METAR/TAF for VIDP, VABB, VOBL, VOMM daily. I.C. Joshi examples are directly exam-relevant.</div>
+    </div>
+    <div class="callout callout-info">
+      <div class="callout-icon">📜</div>
+      <div><strong style="color:var(--text);display:block;margin-bottom:0.3rem;">Update Your Regulations</strong>
+      Download latest DGCA CARs PDFs. Regulations change — ensure R.K. Bali is supplemented with 2025–26 amendments.</div>
+    </div>
+    <div class="callout callout-danger">
+      <div class="callout-icon">⚙️</div>
+      <div><strong style="color:var(--text);display:block;margin-bottom:0.3rem;">Don't Skip Tech General</strong>
+      Most candidates neglect this. Oxford M1–M4 covers engines, instruments and electrics. Scenario-based questions are common in 2026.</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>DGCA Prep 2026 — Built for Aspiring Indian Pilots ✈</p>
+  <p style="margin-top:0.5rem;">Content based on <a href="#">R.K. Bali</a> · <a href="#">Oxford Aviation Academy</a> · <a href="#">I.C. Joshi</a> · <a href="https://dgca.gov.in" target="_blank">DGCA Official</a></p>
+  <p style="margin-top:0.5rem;font-size:0.7rem;color:rgba(255,255,255,0.2);">For educational purposes only. Always verify with official DGCA sources.</p>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

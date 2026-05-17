@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technical General | DGCA Prep 2026</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="nav-logo"><span class="logo-icon">✈</span> DGCA PREP</a>
+  <ul class="nav-links">
+    <li><a href="navigation.html">Navigation</a></li>
+    <li><a href="meteorology.html">Meteorology</a></li>
+    <li><a href="regulations.html">Air Regs</a></li>
+    <li><a href="technical.html" class="active">Technical</a></li>
+    <li><a href="technical-specific.html">Tech Specific</a></li>
+    <li><a href="rtr.html">RTR(A)</a></li>
+    <li><a href="../quiz/quiz-home.html">🎯 Mock Tests</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="../index.html">🏠 Home</a>
+  <a href="navigation.html">🧭 Navigation</a>
+  <a href="regulations.html">📋 Air Regulations</a>
+  <a href="rtr.html">📡 RTR(A)</a>
+</div>
+
+<div class="subject-page">
+  <div class="subject-hero" style="--subject-color:#ff6b35">
+    <div class="subject-hero-header">
+      <div class="subject-icon-big">⚙️</div>
+      <div class="subject-meta">
+        <h1>Technical General</h1>
+        <p>Aerodynamics, engines, instruments, hydraulics, electrics, pneumatics & airframe systems</p>
+        <div class="subject-badges">
+          <span class="badge badge-blue">50 Questions</span>
+          <span class="badge badge-gold">90 Minutes</span>
+          <span class="badge badge-orange">70% Pass Mark</span>
+          <span class="badge badge-blue">Oxford M1–M4 · I.C. Joshi</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+      <a href="../quiz/quiz-tech.html" class="btn btn-primary">🎯 Take Technical Quiz</a>
+      <a href="../index.html" class="btn btn-outline">← All Subjects</a>
+    </div>
+  </div>
+
+  <div class="chapters-container">
+    <div class="chapter-nav">
+      <div class="chapter-nav-title">Chapters</div>
+      <ul class="chapter-list" id="chapter-list"></ul>
+    </div>
+    <div class="chapter-content">
+      <div class="content-header">
+        <div class="content-title" id="content-title">Select a chapter</div>
+        <button class="btn btn-outline" onclick="markDone('tech', currentChapter)" style="font-size:0.75rem;padding:0.4rem 0.8rem;">✓ Mark Done</button>
+      </div>
+      <div class="content-body" id="chapter-content"></div>
+    </div>
+  </div>
+</div>
+<footer><p>DGCA Prep 2026 · Technical General · Based on Oxford Aviation M1–M4 & I.C. Joshi</p></footer>
+<script src="../js/main.js"></script>
+<script>
+chapters = [
+  {
+    title: "Chapter 1: Aerodynamics — Lift & Drag",
+    html: `
+      <h3>Aerofoil & Lift Generation</h3>
+      <p>An aerofoil is a shape designed to generate lift when moving through air. Lift is generated due to differential pressure — lower pressure on the upper surface (suction) and higher pressure on the lower surface.</p>
+      <ul>
+        <li><strong>Chord Line:</strong> Straight line from leading edge to trailing edge</li>
+        <li><strong>Camber:</strong> Curvature of the aerofoil mean line from chord line</li>
+        <li><strong>Angle of Attack (AoA):</strong> Angle between chord line and relative airflow</li>
+        <li><strong>Relative Airflow:</strong> Airflow direction relative to aerofoil (opposite to flight path)</li>
+      </ul>
+      <div class="formula-box">
+        <div class="formula-title">Lift Formula</div>
+        L = CL × ½ρV² × S<br><br>
+        CL = Lift Coefficient (depends on AoA and aerofoil shape)<br>
+        ρ = Air density<br>
+        V = Velocity (TAS)<br>
+        S = Wing area
+      </div>
+      <h3>Types of Drag</h3>
+      <table>
+        <tr><th>Drag Type</th><th>Cause</th><th>Varies With</th></tr>
+        <tr><td>Profile (Parasite) Drag</td><td>Form drag + skin friction + interference drag</td><td>V²</td></tr>
+        <tr><td>Induced Drag</td><td>By-product of lift; wingtip vortices</td><td>1/V² (reduces with speed)</td></tr>
+        <tr><td>Total Drag</td><td>Profile + Induced</td><td>Minimum at best L/D speed</td></tr>
+        <tr><td>Wave Drag</td><td>Compressibility near Mach 1</td><td>High speed only</td></tr>
+      </table>
+      <h3>Stall</h3>
+      <p>A stall occurs when the AoA exceeds the <strong>critical angle of attack</strong> (~15–18° for most aerofoils). The boundary layer separates from the upper surface, causing sudden loss of lift.</p>
+      <div class="warning-box">
+        <div class="warn-label">⚠️ KEY: Stall is AoA-dependent, NOT speed-dependent</div>
+        An aircraft can stall at ANY speed, ANY attitude. Stall always occurs at the same critical AoA. Stall speed INCREASES with: load factor, bank angle, weight. Recovery: reduce AoA, apply full power.
+      </div>
+    `
+  },
+  {
+    title: "Chapter 2: Stability & Control",
+    html: `
+      <h3>Static & Dynamic Stability</h3>
+      <ul>
+        <li><strong>Static Stability:</strong> Initial tendency after disturbance. Positive = returns toward equilibrium.</li>
+        <li><strong>Dynamic Stability:</strong> Long-term behaviour. Positive = oscillations decrease with time.</li>
+      </ul>
+      <h3>Three Axes of Flight</h3>
+      <table>
+        <tr><th>Axis</th><th>Motion</th><th>Control Surface</th><th>Stability</th></tr>
+        <tr><td>Longitudinal (Roll)</td><td>Roll (bank)</td><td>Ailerons</td><td>Lateral stability (dihedral)</td></tr>
+        <tr><td>Lateral (Pitch)</td><td>Pitch (nose up/down)</td><td>Elevator / Stabilator</td><td>Longitudinal stability (tail volume)</td></tr>
+        <tr><td>Normal (Yaw)</td><td>Yaw (nose L/R)</td><td>Rudder</td><td>Directional stability (fin)</td></tr>
+      </table>
+      <h3>Stability Features</h3>
+      <ul>
+        <li><strong>Dihedral:</strong> Wing tips higher than root → positive lateral stability (roll stability)</li>
+        <li><strong>Sweepback:</strong> Also provides lateral stability + reduced transonic drag</li>
+        <li><strong>High Wing:</strong> CG below CP → pendulum effect → lateral stability</li>
+        <li><strong>Anhedral:</strong> Wing tips below root (fighter jets) → reduces lateral stability for manoeuvrability</li>
+        <li><strong>T-tail effect:</strong> Prone to deep stall (elevator in disturbed wake)</li>
+      </ul>
+      <h3>Load Factor (G-Force)</h3>
+      <div class="formula-box">
+        <div class="formula-title">Load Factor in Banked Turn</div>
+        n = L / W = 1 / cos(bank angle)<br><br>
+        Bank 0° → n = 1g<br>
+        Bank 60° → n = 2g<br>
+        Bank 75° → n = 3.86g<br>
+        Bank 80° → n = 5.76g
+      </div>
+    `
+  },
+  {
+    title: "Chapter 3: Piston Engines — Four-Stroke Cycle",
+    html: `
+      <h3>The Four-Stroke Cycle</h3>
+      <ul>
+        <li><strong>Stroke 1 — Induction:</strong> Piston moves down; inlet valve open; fuel-air mixture drawn in</li>
+        <li><strong>Stroke 2 — Compression:</strong> Both valves closed; piston moves up; mixture compressed (ratio ~8:1 for aviation)</li>
+        <li><strong>Stroke 3 — Power:</strong> Spark ignition; combustion expands gases; piston forced down; both valves closed</li>
+        <li><strong>Stroke 4 — Exhaust:</strong> Exhaust valve opens; piston moves up; burned gases expelled</li>
+      </ul>
+      <h3>Key Engine Terms</h3>
+      <ul>
+        <li><strong>BHP (Brake Horsepower):</strong> Power at the propeller shaft</li>
+        <li><strong>THP (Thrust Horsepower):</strong> Power actually producing thrust</li>
+        <li><strong>Compression Ratio:</strong> Volume at BDC / Volume at TDC</li>
+        <li><strong>Mixture:</strong> Ratio of fuel to air by weight. Stoichiometric = 1:15. Rich for cooling; Lean for economy.</li>
+      </ul>
+      <h3>Ignition System</h3>
+      <ul>
+        <li>Dual ignition: 2 magnetos, 2 spark plugs per cylinder for safety</li>
+        <li>Magnetos are self-powered (no battery needed) — critical safety feature</li>
+        <li>Timing: Spark slightly before TDC (advance)</li>
+      </ul>
+      <h3>Carburettor Icing</h3>
+      <div class="warning-box">
+        <div class="warn-label">⚠️ Carburettor Ice — Can Form in +20°C</div>
+        Venturi effect drops temperature 20–30°C. Evaporation of fuel drops it further. Ice forms in carb body blocking airflow. Symptoms: RPM drop, rough engine. Apply carb heat immediately (full hot). RPM may initially drop further (as ice melts) then increase.
+      </div>
+    `
+  },
+  {
+    title: "Chapter 4: Turbine Engines — Principles",
+    html: `
+      <h3>Gas Turbine (Jet) Engine — Principle</h3>
+      <p>Turbine engines use the Brayton cycle. Air is continuously compressed, fuel added and burned, and hot gases expand through the turbine and nozzle generating thrust.</p>
+      <h3>Engine Sections</h3>
+      <table>
+        <tr><th>Section</th><th>Function</th></tr>
+        <tr><td>Air Intake</td><td>Directs air to compressor, ram effect at speed</td></tr>
+        <tr><td>Compressor (Axial/Centrifugal)</td><td>Increases air pressure (compressor ratio 20–35:1)</td></tr>
+        <tr><td>Combustion Chamber</td><td>Fuel injected and burned; air cools liner</td></tr>
+        <tr><td>Turbine</td><td>Extracts energy from hot gas to drive compressor</td></tr>
+        <tr><td>Exhaust Nozzle</td><td>Accelerates exhaust gas; provides thrust (Newton 3rd law)</td></tr>
+      </table>
+      <h3>Engine Types</h3>
+      <ul>
+        <li><strong>Turbojet:</strong> All thrust from jet. Fuel inefficient. Used in high-speed military aircraft.</li>
+        <li><strong>Turbofan:</strong> Fan bypasses core. High bypass = fuel efficient. Airliners (CFM56, GE90, Trent).</li>
+        <li><strong>Turboprop:</strong> Turbine drives propeller via gearbox. Most efficient at 300–400 kts. ATR72, Q400.</li>
+        <li><strong>Turboshaft:</strong> Power to shaft only (no jet thrust). Helicopters.</li>
+      </ul>
+      <h3>Thrust Equation</h3>
+      <div class="formula-box">
+        <div class="formula-title">Net Thrust</div>
+        F = ṁ × (Ve − Vi)<br><br>
+        ṁ = mass airflow (kg/s)<br>
+        Ve = exhaust velocity<br>
+        Vi = inlet velocity (= TAS)<br><br>
+        Thrust decreases with: altitude (less dense air), high TAS (less ṁ × ΔV), high temperature
+      </div>
+    `
+  },
+  {
+    title: "Chapter 5: Aircraft Instruments — Pitot-Static",
+    html: `
+      <h3>Pitot-Static System</h3>
+      <p>Measures impact pressure (pitot) and static pressure to provide key flight instruments. Critical to understand the system and its failures.</p>
+      <h3>Airspeed Indicator (ASI)</h3>
+      <ul>
+        <li>Measures: Dynamic pressure = Pitot − Static</li>
+        <li>Reads: <strong>Indicated Airspeed (IAS)</strong></li>
+        <li>IAS → CAS (calibration error) → EAS (compressibility) → TAS (density correction)</li>
+        <li>Pitot blocked: ASI reads zero (or freezes then climbs in climb)</li>
+        <li>Static blocked: ASI over-reads in climb, under-reads in descent</li>
+      </ul>
+      <h3>Altimeter</h3>
+      <ul>
+        <li>Measures: Static pressure only</li>
+        <li>Aneroid capsule contracts/expands with pressure change</li>
+        <li>QNH/QFE/QNE subscale adjustment</li>
+        <li>Static blocked: Altimeter freezes at altitude where blockage occurred</li>
+      </ul>
+      <h3>Vertical Speed Indicator (VSI)</h3>
+      <ul>
+        <li>Measures rate of change of static pressure</li>
+        <li>Has inherent lag (~6 seconds)</li>
+        <li>Instantaneous VSI (IVSI) uses accelerometers to reduce lag</li>
+        <li>Static blocked: VSI reads zero</li>
+      </ul>
+      <h3>Mach-Meter</h3>
+      <div class="formula-box">
+        <div class="formula-title">Mach Number</div>
+        M = TAS / Local Speed of Sound (LSS)<br><br>
+        LSS = 38.95 × √(T Kelvin) kts<br>
+        At ISA MSL: LSS = 661.5 kts<br>
+        At ISA FL360: LSS ≈ 573 kts (−56.5°C)
+      </div>
+    `
+  },
+  {
+    title: "Chapter 6: Gyroscopic Instruments",
+    html: `
+      <h3>Gyroscope Properties</h3>
+      <ul>
+        <li><strong>Rigidity in Space:</strong> A spinning gyro maintains its orientation in space (resists external forces)</li>
+        <li><strong>Precession:</strong> When a force is applied to a spinning gyro, it reacts at 90° in the direction of rotation</li>
+      </ul>
+      <h3>Attitude Indicator (AI) / Artificial Horizon</h3>
+      <ul>
+        <li>Gyro axis: vertical (earth gyro)</li>
+        <li>Driven by: Vacuum (suction) or electric</li>
+        <li>Shows pitch and bank attitude relative to horizon</li>
+        <li>Errors: Apparent wander (Earth rotation), acceleration errors, turning errors</li>
+        <li>Topples if exceeded: ±60° pitch, ±110° bank</li>
+      </ul>
+      <h3>Direction Indicator (DI) / Heading Indicator</h3>
+      <ul>
+        <li>Gyro axis: horizontal</li>
+        <li>Provides steady heading reference (unlike magnetic compass)</li>
+        <li>Must be aligned with magnetic compass every 10–15 min (apparent wander)</li>
+        <li>Precession causes drift: ~3°/15 min maximum acceptable</li>
+      </ul>
+      <h3>Turn Coordinator / Turn & Slip</h3>
+      <ul>
+        <li>Rate gyro: measures rate of turn</li>
+        <li>2-minute turn: Rate 1 turn = 3°/sec (360° in 2 min)</li>
+        <li>Bank for Rate 1: Roughly (TAS ÷ 10) + 7 degrees</li>
+        <li>Ball/inclinometer: shows slip/skid (balance of turn)</li>
+        <li>Ball to left: left rudder needed (step on the ball)</li>
+      </ul>
+    `
+  },
+  {
+    title: "Chapter 7: Electrical Systems",
+    html: `
+      <h3>DC Electrical System</h3>
+      <ul>
+        <li>Light aircraft: 14V or 28V DC system</li>
+        <li>Battery provides emergency power; alternator (or generator) provides normal power</li>
+        <li>Bus bar distributes power to services</li>
+        <li>Circuit breakers protect individual circuits</li>
+      </ul>
+      <h3>Alternator vs Generator</h3>
+      <table>
+        <tr><th>Feature</th><th>Alternator (AC→DC)</th><th>Generator (DC)</th></tr>
+        <tr><td>Output</td><td>AC rectified to DC</td><td>Direct DC</td></tr>
+        <tr><td>Minimum speed for output</td><td>Low (800 RPM)</td><td>High (needs high RPM)</td></tr>
+        <tr><td>Charging at idle</td><td>Yes</td><td>Poor</td></tr>
+        <tr><td>Used in</td><td>Modern light aircraft</td><td>Older aircraft</td></tr>
+      </table>
+      <h3>AC Systems (Airliners)</h3>
+      <ul>
+        <li>115V 400Hz AC — standard airliner system</li>
+        <li>IDG (Integrated Drive Generator) on each engine</li>
+        <li>APU (Auxiliary Power Unit) provides ground power</li>
+        <li>External ground power at gates</li>
+      </ul>
+      <div class="info-box">
+        <div class="info-label">📌 Battery Failure Procedure</div>
+        If alternator fails and battery is used: shed non-essential loads immediately. Turn off landing lights, cabin lights, autopilot. Calculate time to battery exhaustion. Land as soon as practicable.
+      </div>
+    `
+  },
+  {
+    title: "Chapter 8: Hydraulics & Pneumatics",
+    html: `
+      <h3>Hydraulic System — Principle</h3>
+      <p>Pascal's Law: Pressure applied to a confined fluid is transmitted equally in all directions. Hydraulics amplifies force.</p>
+      <div class="formula-box">
+        <div class="formula-title">Pascal's Law</div>
+        P = F / A (Pressure = Force / Area)<br><br>
+        Small piston force → large output piston force if area ratio is large<br>
+        Force out = Force in × (Area out / Area in)
+      </div>
+      <h3>Hydraulic System Components</h3>
+      <ul>
+        <li><strong>Reservoir:</strong> Fluid storage, pressurised to prevent cavitation</li>
+        <li><strong>Engine-driven pump:</strong> Primary pressure source</li>
+        <li><strong>Electric pump:</strong> Backup/standby</li>
+        <li><strong>Accumulator:</strong> Stores pressurised fluid for emergency use (brakes, emergency gear)</li>
+        <li><strong>Actuators:</strong> Convert fluid pressure to mechanical movement</li>
+        <li><strong>Fluid:</strong> Skydrol (airliner, fire resistant) or mineral oil (light aircraft)</li>
+      </ul>
+      <h3>Uses of Hydraulics in Aircraft</h3>
+      <ul>
+        <li>Undercarriage (landing gear) retraction/extension</li>
+        <li>Flaps, spoilers, slats</li>
+        <li>Wheel brakes</li>
+        <li>Flight control actuators (large aircraft)</li>
+        <li>Nose wheel steering</li>
+      </ul>
+      <h3>Pneumatic System</h3>
+      <ul>
+        <li>Uses compressed air (from engine bleed air or dedicated compressors)</li>
+        <li>Pressurisation, air conditioning, de-icing, brakes (some aircraft)</li>
+        <li>Bleed air extracted from compressor stages (hot, high pressure)</li>
+      </ul>
+    `
+  },
+  {
+    title: "Chapter 9: Landing Gear & Brakes",
+    html: `
+      <h3>Landing Gear Configurations</h3>
+      <ul>
+        <li><strong>Tricycle:</strong> Two main wheels + nose wheel. Most common. Better forward visibility, ground stability.</li>
+        <li><strong>Conventional (Tailwheel):</strong> Two main wheels + tail wheel. Better for rough ground; ground loop tendency.</li>
+        <li><strong>Tandem:</strong> Fore-aft arrangement (U-2, B-52 type)</li>
+        <li><strong>Multi-bogey:</strong> Multiple wheel bogies (B747, A380) — spreads load</li>
+      </ul>
+      <h3>Gear Systems</h3>
+      <ul>
+        <li><strong>Retractable gear:</strong> Reduces drag significantly in cruise</li>
+        <li>Emergency extension: Free-fall (gravity), hand pump, or pyrotechnic</li>
+        <li>Warning horn: Sounds when gear not down and locked with power reduced (approach configuration)</li>
+        <li>Green lights: Gear down and locked; Red light: Gear in transit or unsafe</li>
+      </ul>
+      <h3>Braking Systems</h3>
+      <ul>
+        <li><strong>Disc brakes:</strong> Standard on most aircraft</li>
+        <li><strong>Anti-skid (ABS):</strong> Prevents wheel lockup, optimises braking (like car ABS)</li>
+        <li><strong>Autobrake:</strong> Automatically applies preset braking on landing</li>
+        <li><strong>Carbon brakes:</strong> Airliners — lighter and higher heat capacity</li>
+      </ul>
+      <div class="info-box">
+        <div class="info-label">📌 Aquaplaning / Hydroplaning</div>
+        Occurs when standing water lifts wheels off runway surface. Aircraft loses braking and steering. Minimum speed for aquaplaning ≈ 9 × √(tyre pressure in PSI) kts. Example: 200 PSI → 9 × 14.1 ≈ 127 kts.
+      </div>
+    `
+  },
+  {
+    title: "Chapter 10: Pressurisation & Air Conditioning",
+    html: `
+      <h3>Why Pressurisation is Needed</h3>
+      <p>Above 10,000 ft, physiological effects begin. Cabin altitude is maintained at equivalent of ~6000–8000 ft for passenger comfort and safety.</p>
+      <h3>Pressurisation System</h3>
+      <ul>
+        <li>Bleed air from engine compressors is cooled and pumped into fuselage</li>
+        <li>Outflow valve (pressure relief valve) maintains cabin differential pressure</li>
+        <li>Max differential pressure (ΔP): ~8–9 PSI for airliners (structural limit)</li>
+      </ul>
+      <div class="formula-box">
+        <div class="formula-title">Cabin Differential Pressure</div>
+        ΔP = Cabin Pressure − Outside Pressure<br><br>
+        At FL350, outside pressure ≈ 3.5 PSI<br>
+        If cabin maintained at 6000 ft (10.9 PSI): ΔP ≈ 7.4 PSI
+      </div>
+      <h3>Hypoxia & Time of Useful Consciousness (TUC)</h3>
+      <table>
+        <tr><th>Altitude</th><th>TUC</th><th>Effects</th></tr>
+        <tr><td>10,000 ft</td><td>Unlimited</td><td>Night vision affected</td></tr>
+        <tr><td>22,000 ft</td><td>5–10 min</td><td>Impaired judgment</td></tr>
+        <tr><td>25,000 ft</td><td>3–5 min</td><td>Rapid deterioration</td></tr>
+        <tr><td>30,000 ft</td><td>1–2 min</td><td>Loss of consciousness</td></tr>
+        <tr><td>40,000 ft</td><td>~15 sec</td><td>Rapid incapacitation</td></tr>
+      </table>
+      <h3>Decompression</h3>
+      <ul>
+        <li><strong>Rapid Decompression:</strong> Sudden depressurisation; cabin fills with mist (condensation); immediate hypoxia risk</li>
+        <li>Emergency descent to 10,000 ft required immediately</li>
+        <li>Oxygen masks drop automatically at 14,000 ft cabin altitude</li>
+      </ul>
+    `
+  },
+  {
+    title: "Chapter 11: Flight Control Systems",
+    html: `
+      <h3>Primary Flight Controls</h3>
+      <ul>
+        <li><strong>Ailerons:</strong> Roll control. Differential aileron deflection. On outer wing.</li>
+        <li><strong>Elevator:</strong> Pitch control. On horizontal tail (or stabilator — all-moving tail).</li>
+        <li><strong>Rudder:</strong> Yaw control. On vertical fin. Also corrects adverse yaw from ailerons.</li>
+      </ul>
+      <h3>Secondary Controls</h3>
+      <ul>
+        <li><strong>Flaps:</strong> Increase lift and drag. Types: Plain, Split, Slotted, Fowler (most efficient — increases area + camber)</li>
+        <li><strong>Slats/Leading Edge Devices:</strong> Extend forward; delay stall to higher AoA</li>
+        <li><strong>Spoilers:</strong> Reduce lift, increase drag; used for roll assist and ground spoilers</li>
+        <li><strong>Trim Tabs:</strong> Relieve control forces; trim tab moves opposite to control surface</li>
+        <li><strong>Balance (Anti-balance) Tabs:</strong> Assist pilot in moving heavy controls</li>
+      </ul>
+      <h3>Fly-By-Wire (FBW)</h3>
+      <ul>
+        <li>Pilot inputs converted to electrical signals; computers move hydraulic actuators</li>
+        <li>Flight Envelope Protection: Computers prevent exceeding structural limits</li>
+        <li>Used on: Airbus A320 family, Boeing 777/787, modern fighters</li>
+        <li>Normal law → Alternate law → Direct law (degraded modes)</li>
+      </ul>
+    `
+  },
+  {
+    title: "Chapter 12: Fuel Systems",
+    html: `
+      <h3>Aviation Fuels</h3>
+      <table>
+        <tr><th>Fuel</th><th>Type</th><th>Colour</th><th>Used In</th></tr>
+        <tr><td>AVGAS 100LL</td><td>Piston (leaded)</td><td>Blue</td><td>Most light aircraft piston engines</td></tr>
+        <tr><td>AVGAS 80/87</td><td>Piston</td><td>Red</td><td>Low-compression piston engines</td></tr>
+        <tr><td>Jet A-1</td><td>Turbine (kerosene)</td><td>Colourless/straw</td><td>Airliners, turboprops globally (inc India)</td></tr>
+        <tr><td>Jet A</td><td>Turbine</td><td>Colourless</td><td>USA</td></tr>
+        <tr><td>JP-4 / JP-8</td><td>Military turbine</td><td>—</td><td>Military aircraft</td></tr>
+      </table>
+      <div class="warning-box">
+        <div class="warn-label">⚠️ Misfuelling — Never Put Jet A-1 in Piston Engine</div>
+        Jet fuel has no AVGAS lead additive and different combustion properties. Can cause valve burning and engine failure. AVGAS in a turbine will NOT flow properly and damages fuel control units. Always verify fuel type.
+      </div>
+      <h3>Fuel System Components</h3>
+      <ul>
+        <li>Fuel tanks (wing integral tanks, bladder tanks, fuselage tanks)</li>
+        <li>Fuel pumps (engine-driven + electric boost pumps)</li>
+        <li>Fuel selectors / crossfeed valves</li>
+        <li>Fuel gauges (capacitance type — most accurate)</li>
+        <li>Water drains (water separates from fuel — drain daily/before flight)</li>
+      </ul>
+    `
+  },
+  {
+    title: "Chapter 13: Ice & Rain Protection Systems",
+    html: `
+      <h3>De-Icing vs Anti-Icing</h3>
+      <ul>
+        <li><strong>Anti-icing:</strong> Prevents ice from forming. Applied BEFORE entering icing conditions.</li>
+        <li><strong>De-icing:</strong> Removes ice after it has formed.</li>
+      </ul>
+      <h3>Types of Ice Protection Systems</h3>
+      <table>
+        <tr><th>System</th><th>Type</th><th>Method</th><th>Used On</th></tr>
+        <tr><td>Pneumatic Boots</td><td>De-icing</td><td>Inflate/deflate rubber boots on leading edge — breaks ice</td><td>Turboprops (ATR, Q400)</td></tr>
+        <tr><td>Thermal (Bleed Air)</td><td>Anti-icing</td><td>Hot bleed air heats leading edge continuously</td><td>Jets (B737, A320 wings)</td></tr>
+        <tr><td>Electrical Heating</td><td>Anti-icing / de-icing</td><td>Electric elements heat surface</td><td>Propellers, probes, windshield, small aircraft</td></tr>
+        <tr><td>Fluid (TKS)</td><td>De-icing</td><td>Glycol fluid weeps through porous panels</td><td>Piston aircraft, some turboprops</td></tr>
+      </table>
+      <h3>Always Anti-iced</h3>
+      <ul>
+        <li>Pitot tubes and static vents: Electric heating (PITOT HEAT ON before flight)</li>
+        <li>Engine air intakes: Bleed air or electric</li>
+        <li>Windshield: Electric elements</li>
+        <li>Stall warning vanes: Electrically heated</li>
+      </ul>
+    `
+  }
+];
+
+const list = document.getElementById('chapter-list');
+chapters.forEach((ch, i) => {
+  const li = document.createElement('li');
+  li.className = 'chapter-item';
+  li.id = 'chap-nav-' + i;
+  li.innerHTML = `<span class="chapter-num">${String(i+1).padStart(2,'0')}</span>${ch.title.replace(/^Chapter \d+: /, '')}`;
+  li.onclick = () => loadChapter(i);
+  list.appendChild(li);
+});
+loadChapter(0);
+</script>
+</body>
+</html>

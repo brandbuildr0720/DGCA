@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meteorology Quiz | DGCA Prep 2026</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="nav-logo"><span class="logo-icon">✈</span> DGCA PREP</a>
+  <ul class="nav-links">
+    <li><a href="../subjects/meteorology.html">Meteorology</a></li>
+    <li><a href="quiz-home.html">🎯 All Tests</a></li>
+  </ul>
+</nav>
+<div class="quiz-container">
+  <div class="quiz-header">
+    <div class="quiz-subject">🌤 AVIATION METEOROLOGY</div>
+    <div class="progress-bar" style="flex:1;margin:0 1rem;"><div class="progress-fill" id="quiz-progress-bar" style="width:0%"></div></div>
+    <div class="quiz-progress-text" id="quiz-qnum">Q 1 / 20</div>
+    <div class="timer" id="quiz-timer">1:00</div>
+  </div>
+  <div id="question-area"></div>
+  <div style="display:flex;justify-content:flex-end;margin-top:1rem;">
+    <button class="btn btn-primary" id="next-btn" style="display:none" onclick="quizEngine.next()">→ Next Question</button>
+  </div>
+</div>
+<footer><p>DGCA Prep 2026 · Meteorology Quiz</p></footer>
+<script src="../js/main.js"></script>
+<script>
+const metQuestions = [
+  { question: "The ISA temperature at Mean Sea Level is:", options: ["+20°C", "+15°C", "+10°C", "0°C"], correct: 1, explanation: "ISA MSL temperature = +15°C. Pressure = 1013.25 hPa. Density = 1.225 kg/m³. Lapse rate = −2°C per 1000 ft (−6.5°C/km)." },
+  { question: "The ISA lapse rate in the troposphere is:", options: ["1°C per 1000 ft", "2°C per 1000 ft", "3°C per 1000 ft", "0.5°C per 1000 ft"], correct: 1, explanation: "ISA standard lapse rate = 2°C per 1000 ft (6.5°C per 1000 m). This applies throughout the troposphere up to the tropopause at approximately 36,000 ft." },
+  { question: "The Tropopause height is greatest over:", options: ["The Poles", "The Equator", "At 45° latitude", "It is the same everywhere"], correct: 1, explanation: "The Tropopause is highest over the Equator (~55,000–60,000 ft / 18 km) due to intense heating and convection, and lowest over the Poles (~25,000 ft / 8 km). In India, it is approximately 50,000–55,000 ft in summer." },
+  { question: "A temperature inversion in the atmosphere means:", options: ["Temperature decreases normally with altitude", "Temperature increases with altitude", "Temperature remains constant", "Pressure decreases rapidly"], correct: 1, explanation: "An inversion is a reversal of the normal lapse rate — temperature INCREASES with altitude. Common near the surface at night (radiation inversion). Inversions trap pollutants and fog, and limit convection." },
+  { question: "The most dangerous type of structural icing is:", options: ["Rime ice", "Clear (glaze) ice", "Mixed ice", "Frost"], correct: 1, explanation: "Clear (glaze) ice forms between 0°C and −10°C from large supercooled water droplets. It is transparent, hard, heavy, difficult to detect, and adheres strongly to airfoil surfaces. It is the most hazardous type of structural ice." },
+  { question: "Carburettor icing can occur in temperatures as warm as:", options: ["+5°C", "+10°C", "+20°C", "Only below 0°C"], correct: 2, explanation: "Carburettor icing can form in ambient temperatures as high as +30°C with high humidity, but most critically around +15°C to +20°C. The venturi effect drops air temperature 20–30°C, and fuel evaporation further cools it, creating ice even in warm conditions." },
+  { question: "Buys-Ballot's Law in the Northern Hemisphere states:", options: ["Low pressure is to your right when you stand with your back to the wind", "Low pressure is to your left when you stand with your back to the wind", "High pressure is to your left", "Wind flows from Low to High pressure"], correct: 1, explanation: "Buys-Ballot's Law: In the Northern Hemisphere, if you stand with your back to the wind, LOW pressure is to your LEFT. This is because of the Coriolis effect deflecting winds to the right in the NH, causing anticlockwise rotation around lows." },
+  { question: "A Cumulonimbus cloud is associated with all of the following EXCEPT:", options: ["Severe turbulence", "Icing at all levels", "Steady continuous rain only", "Lightning and hail"], correct: 2, explanation: "CB is associated with ALL aviation hazards: severe turbulence, severe icing (at all altitudes within and near the cloud), lightning, hail, windshear, microbursts, and heavy showery rain — NOT steady continuous rain. Steady rain comes from Nimbostratus (warm front)." },
+  { question: "The approximate cloud base can be estimated by:", options: ["Pressure ÷ Temperature", "(Temperature − Dewpoint) × 400 ft", "(Temperature − Dewpoint) × 120 ft", "Temperature × 100 ft"], correct: 1, explanation: "Cloud base ≈ (Temperature − Dewpoint) × 400 ft. Example: T=28°C, DP=16°C → (28−16) × 400 = 4800 ft AGL. This gives the Lifting Condensation Level (LCL) — where rising air cools to dewpoint and condensation begins." },
+  { question: "CAVOK in a METAR means:", options: ["Cloud and Visibility OK (any conditions)", "Visibility ≥10 km, no cloud below 5000 ft, no significant weather", "Clear sky only", "Visibility 5 km minimum"], correct: 1, explanation: "CAVOK (Ceiling And Visibility OK) means: Visibility 10 km or more; No cloud below 5000 ft or below highest minimum sector altitude (whichever is greater); No CB or TCU; No significant weather phenomena. All THREE conditions must be met simultaneously." },
+  { question: "The Southwest Monsoon normally arrives over Kerala around:", options: ["1st April", "1st May", "1st June", "15th July"], correct: 2, explanation: "The Southwest Monsoon normally arrives over the Kerala coast around 1st June. It covers all of India by mid-July. This is heavily tested in DGCA exams as it's specifically covered in R.K. Bali's Indian Meteorology sections." },
+  { question: "In a METAR, BKN means:", options: ["1–2 oktas of cloud", "3–4 oktas", "5–7 oktas", "8 oktas"], correct: 2, explanation: "BKN = Broken = 5 to 7 oktas (5/8 to 7/8 of the sky covered). FEW = 1–2 oktas, SCT (Scattered) = 3–4 oktas, OVC (Overcast) = 8 oktas. BKN and OVC constitute a ceiling for instrument meteorological conditions (IMC)." },
+  { question: "Windshear is most critical to aircraft during:", options: ["Cruise at high altitude", "Takeoff and approach/landing phases", "Taxi operations only", "Top of climb"], correct: 1, explanation: "Low-Level Windshear (LLWS) is most dangerous during takeoff and approach/landing — typically below 2000 ft AGL. A microburst encounter on approach causes initial headwind increase (speed/lift increase) followed by sudden tailwind/downdraft (severe sink rate increase)." },
+  { question: "What does TEMPO in a TAF mean?", options: ["Permanent change in conditions", "Temporary fluctuation lasting less than 1 hour each occurrence and less than half the period", "Temperature change only", "Tomorrow's forecast"], correct: 1, explanation: "TEMPO indicates temporary fluctuations in conditions: each occurrence lasts less than 1 hour, and conditions occur for less than half the total period specified. If temporary conditions would last longer, BECMG is used instead." },
+  { question: "A SIGMET is issued for:", options: ["Routine weather information for pilots", "Significant meteorological phenomena hazardous to all aircraft", "Surface weather only", "Landing weather minima"], correct: 1, explanation: "SIGMET (Significant Meteorological Information) is issued for meteorological phenomena hazardous to ALL aircraft: severe/extreme turbulence, severe icing (not related to thunderstorms), tropical cyclones, volcanic ash, widespread sandstorm/duststorm. Valid up to 4 hours (2 hours for convective)." },
+  { question: "The highest concentration of supercooled water droplets (worst icing) occurs between:", options: ["0°C and −5°C", "0°C and −10°C", "−15°C and −25°C", "Below −30°C"], correct: 1, explanation: "The maximum icing zone is between 0°C and −10°C, where supercooled large droplets (SLD) are most prevalent. Below −10°C, droplets tend to freeze completely forming ice crystals (no icing hazard). Below −40°C, all droplets are frozen — no supercooled water exists." },
+  { question: "Radiation fog typically forms:", options: ["During the day with strong winds", "At night under clear skies with calm winds over moist ground", "Over the sea due to cold water", "Along frontal systems"],  correct: 1, explanation: "Radiation fog forms at night when: skies are clear (allows ground to radiate heat), winds are calm or very light (allows cooling without mixing), humidity is high. Ground cools → air above cools → temperature reaches dewpoint → fog forms. Lifts after sunrise." },
+  { question: "What is the approximate ISA sea level pressure in hPa?", options: ["1000 hPa", "1013.25 hPa", "1020 hPa", "999 hPa"], correct: 1, explanation: "ISA MSL pressure = 1013.25 hPa (also expressed as 29.92 inHg or 760 mmHg). This is set on the altimeter subscale to read Flight Levels. Key fact: pressure decreases ~1 hPa per 28 ft near sea level." },
+  { question: "A cold front compared to a warm front has:", options: ["A gentler slope and wider belt of weather", "A steeper slope and narrower, more intense belt of weather", "The same slope and weather pattern", "No convective activity"], correct: 1, explanation: "Cold fronts have a steeper slope (1:50 to 1:100) compared to warm fronts (1:150 to 1:300). Cold fronts produce a narrow (50–100 NM) but intense belt of weather (CBs, thunderstorms, heavy showers), while warm fronts produce a wide (200–400 NM) belt of stratiform cloud and steady rain." },
+  { question: "PIREP stands for:", options: ["Primary Instrument Report", "Pilot Report (in-flight weather observation)", "Pressure Instrument Reading", "Planned IFR Route Entry Point"], correct: 1, explanation: "PIREP = PIlot REPort. In-flight weather observations reported by pilots to ATC or ATIS. Includes position, altitude, turbulence intensity, icing, cloud tops, and CB activity. PIREPs are the most current and valuable weather information available for other pilots." }
+];
+startQuiz('Aviation Meteorology', metQuestions);
+</script>
+</body>
+</html>

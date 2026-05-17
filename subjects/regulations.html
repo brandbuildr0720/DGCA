@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Air Regulations | DGCA Prep 2026</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="nav-logo"><span class="logo-icon">✈</span> DGCA PREP</a>
+  <ul class="nav-links">
+    <li><a href="navigation.html">Navigation</a></li>
+    <li><a href="meteorology.html">Meteorology</a></li>
+    <li><a href="regulations.html" class="active">Air Regs</a></li>
+    <li><a href="technical.html">Technical</a></li>
+    <li><a href="technical-specific.html">Tech Specific</a></li>
+    <li><a href="rtr.html">RTR(A)</a></li>
+    <li><a href="../quiz/quiz-home.html">🎯 Mock Tests</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="../index.html">🏠 Home</a>
+  <a href="navigation.html">🧭 Navigation</a>
+  <a href="technical.html">⚙️ Technical</a>
+  <a href="rtr.html">📡 RTR(A)</a>
+</div>
+
+<div class="subject-page">
+  <div class="subject-hero" style="--subject-color:#ffd700">
+    <div class="subject-hero-header">
+      <div class="subject-icon-big">📋</div>
+      <div class="subject-meta">
+        <h1>Air Regulations</h1>
+        <p>ICAO standards, Indian Aircraft Act, CAR Sections, airspace, licensing, rules of the air</p>
+        <div class="subject-badges">
+          <span class="badge badge-blue">50 Questions</span>
+          <span class="badge badge-gold">90 Minutes</span>
+          <span class="badge badge-orange">70% Pass Mark</span>
+          <span class="badge badge-blue">R.K. Bali + DGCA CARs</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+      <a href="../quiz/quiz-regs.html" class="btn btn-primary">🎯 Take Regulations Quiz</a>
+      <a href="../index.html" class="btn btn-outline">← All Subjects</a>
+    </div>
+  </div>
+
+  <div class="chapters-container">
+    <div class="chapter-nav">
+      <div class="chapter-nav-title">Chapters</div>
+      <ul class="chapter-list" id="chapter-list"></ul>
+    </div>
+    <div class="chapter-content">
+      <div class="content-header">
+        <div class="content-title" id="content-title">Select a chapter</div>
+        <button class="btn btn-outline" onclick="markDone('regs', currentChapter)" style="font-size:0.75rem;padding:0.4rem 0.8rem;">✓ Mark Done</button>
+      </div>
+      <div class="content-body" id="chapter-content"></div>
+    </div>
+  </div>
+</div>
+
+<footer><p>DGCA Prep 2026 · Air Regulations · Based on R.K. Bali & DGCA CARs 2026</p></footer>
+
+<script src="../js/main.js"></script>
+<script>
+chapters = [
+  {
+    title: "Chapter 1: ICAO — Organisation & Annexes",
+    html: `
+      <h3>ICAO — International Civil Aviation Organisation</h3>
+      <ul>
+        <li>Specialised agency of the United Nations</li>
+        <li>Founded by the <strong>Chicago Convention (1944)</strong></li>
+        <li>Headquarters: <strong>Montreal, Canada</strong></li>
+        <li>India ratified the Chicago Convention in <strong>1946</strong></li>
+        <li>Sets international standards (SARPs) for all member states</li>
+      </ul>
+      <h3>Chicago Convention (1944)</h3>
+      <ul>
+        <li>Established rules of international air navigation</li>
+        <li>Every state has complete and exclusive sovereignty over its airspace</li>
+        <li>Scheduled and non-scheduled international air services defined</li>
+      </ul>
+      <h3>Key ICAO Annexes (SARPs)</h3>
+      <table>
+        <tr><th>Annex</th><th>Subject</th></tr>
+        <tr><td>Annex 1</td><td>Personnel Licensing</td></tr>
+        <tr><td>Annex 2</td><td>Rules of the Air</td></tr>
+        <tr><td>Annex 6</td><td>Operation of Aircraft</td></tr>
+        <tr><td>Annex 7</td><td>Aircraft Nationality & Registration Marks</td></tr>
+        <tr><td>Annex 8</td><td>Airworthiness of Aircraft</td></tr>
+        <tr><td>Annex 10</td><td>Aeronautical Telecommunications</td></tr>
+        <tr><td>Annex 11</td><td>Air Traffic Services</td></tr>
+        <tr><td>Annex 13</td><td>Aircraft Accident Investigation</td></tr>
+        <tr><td>Annex 14</td><td>Aerodromes</td></tr>
+        <tr><td>Annex 17</td><td>Security (anti-hijacking)</td></tr>
+        <tr><td>Annex 18</td><td>Safe Transport of Dangerous Goods</td></tr>
+        <tr><td>Annex 19</td><td>Safety Management</td></tr>
+      </table>
+    `
+  },
+  {
+    title: "Chapter 2: Indian Aircraft Act & Aircraft Rules",
+    html: `
+      <h3>Indian Aircraft Act, 1934</h3>
+      <ul>
+        <li>Primary legislation governing civil aviation in India</li>
+        <li>Empowers the Central Government to make rules for flying</li>
+        <li>Establishes DGCA's authority</li>
+        <li>Now superseded/complemented by the <strong>Aircraft Act 1934 (as amended)</strong> and upcoming Civil Aviation Authority (CAA) Bill</li>
+      </ul>
+      <h3>Indian Aircraft Rules, 1937</h3>
+      <ul>
+        <li>Implement the provisions of the Aircraft Act</li>
+        <li>Cover registration, airworthiness, licensing, maintenance, operations</li>
+        <li>Rule 15: Nationality and Registration marks (VT-XXX for India)</li>
+        <li>Rule 29: Certificate of Airworthiness (C of A) required for all flights</li>
+        <li>Rule 160: Dangerous flying prohibited</li>
+      </ul>
+      <h3>DGCA — Directorate General of Civil Aviation</h3>
+      <ul>
+        <li>Regulatory body under Ministry of Civil Aviation</li>
+        <li>HQ: New Delhi (Safdarjung Airport complex)</li>
+        <li>Functions: Licensing, airworthiness, operations oversight, accident investigation (along with AAIB), ATC certification</li>
+        <li>Issues: CAR (Civil Aviation Requirements), AIC (Aeronautical Information Circulars), AIM India</li>
+      </ul>
+      <div class="info-box">
+        <div class="info-label">📌 Key Updates 2025-26</div>
+        DGCA has shifted all exam registrations to the <strong>Pariksha portal</strong>. RTR(A) transferred from WPC to DGCA (November 2025). Computer numbers auto-generated for CBSE students via DigiLocker.
+      </div>
+    `
+  },
+  {
+    title: "Chapter 3: Airspace Classification in India",
+    html: `
+      <h3>ICAO Airspace Classification (A–G)</h3>
+      <table>
+        <tr><th>Class</th><th>Type</th><th>IFR</th><th>VFR</th><th>ATC Service</th><th>Comms</th></tr>
+        <tr><td>A</td><td>Controlled</td><td>Yes</td><td>No</td><td>Separation all</td><td>Continuous</td></tr>
+        <tr><td>B</td><td>Controlled</td><td>Yes</td><td>Yes</td><td>Separation all</td><td>Continuous</td></tr>
+        <tr><td>C</td><td>Controlled</td><td>Yes</td><td>Yes</td><td>IFR/IFR sep; IFR/VFR sep; VFR traffic info</td><td>Continuous</td></tr>
+        <tr><td>D</td><td>Controlled</td><td>Yes</td><td>Yes</td><td>IFR/IFR sep; traffic info</td><td>Continuous</td></tr>
+        <tr><td>E</td><td>Controlled</td><td>Yes</td><td>Yes</td><td>IFR/IFR sep; traffic info</td><td>Continuous (IFR)</td></tr>
+        <tr><td>F</td><td>Advisory</td><td>Yes</td><td>Yes</td><td>Advisory only</td><td>Continuous (IFR)</td></tr>
+        <tr><td>G</td><td>Uncontrolled</td><td>Yes</td><td>Yes</td><td>FIS only</td><td>Not required</td></tr>
+      </table>
+      <h3>Indian Airspace Structure</h3>
+      <ul>
+        <li><strong>FIR (Flight Information Region):</strong> India has 4 FIRs — Mumbai (VABB), Delhi (VIDF), Kolkata (VECF), Chennai (VOMF)</li>
+        <li><strong>TMA (Terminal Manoeuvring Area):</strong> Around major airports</li>
+        <li><strong>CTR (Control Zone):</strong> Around airports down to ground</li>
+        <li><strong>CTA (Control Area):</strong> Controlled airspace above specific altitude</li>
+        <li><strong>Airways:</strong> Published routes (A, B, L, M, N, R series in India)</li>
+        <li><strong>NOTAM:</strong> Notice to Airmen — temporary airspace restrictions, navigation aids status</li>
+      </ul>
+      <div class="info-box">
+        <div class="info-label">📌 India Airspace</div>
+        Indian domestic airspace is primarily Class C and E. Class A from FL290 upward on certain routes. Most aerodromes have Class D CTR. VFR flights below 3000 ft AGL in G airspace allowed without ATC communication in remote areas.
+      </div>
+    `
+  },
+  {
+    title: "Chapter 4: Rules of the Air — Separation & Right of Way",
+    html: `
+      <h3>Rules of the Air (ICAO Annex 2)</h3>
+      <h3>Right of Way Rules</h3>
+      <ul>
+        <li><strong>Balloon</strong> has right of way over all powered aircraft</li>
+        <li><strong>Glider</strong> has right of way over airships, powered aircraft</li>
+        <li><strong>Airship</strong> has right of way over powered aircraft, towing aircraft</li>
+        <li><strong>Powered aircraft:</strong> Engine failure → right of way over all powered aircraft</li>
+      </ul>
+      <h3>Converging Aircraft (Same Category)</h3>
+      <ul>
+        <li>Aircraft converging at same level → aircraft on the <strong>RIGHT</strong> has right of way</li>
+        <li>Head-on or nearly so → both alter course to the <strong>RIGHT</strong></li>
+        <li>Overtaking: overtaking aircraft shall keep out of the way; alter course to the RIGHT</li>
+        <li>Landing aircraft has right of way over aircraft in flight or on ground</li>
+        <li>Lower aircraft on final approach has priority over higher aircraft</li>
+      </ul>
+      <h3>VMC Minima (Visual Meteorological Conditions)</h3>
+      <table>
+        <tr><th>Airspace</th><th>Altitude</th><th>Visibility</th><th>Cloud Clearance</th></tr>
+        <tr><td>Class A–E</td><td>At/above 10,000 ft AMSL</td><td>8 km</td><td>1500m horizontal, 300m (1000 ft) vertical</td></tr>
+        <tr><td>Class A–E</td><td>Below 10,000 ft AMSL</td><td>5 km</td><td>1500m horizontal, 300m (1000 ft) vertical</td></tr>
+        <tr><td>Class F–G</td><td>At/above 3000 ft AMSL or 1000 ft AGL (higher)</td><td>5 km</td><td>1500m horizontal, 300m (1000 ft) vertical</td></tr>
+        <tr><td>Class F–G</td><td>Below 3000 ft AMSL and 1000 ft AGL</td><td>5 km (day) / 8 km (night)</td><td>Clear of cloud</td></tr>
+      </table>
+      <h3>Altitude Allocation (Hemisphere Rule)</h3>
+      <div class="formula-box">
+        <div class="formula-title">Cruising Levels</div>
+        Magnetic Track 000°–179° → ODD FLs (FL 050, 070, 090... IFR) / ODD + 500 ft VFR<br>
+        Magnetic Track 180°–359° → EVEN FLs (FL 060, 080, 100... IFR) / EVEN + 500 ft VFR
+      </div>
+    `
+  },
+  {
+    title: "Chapter 5: Pilot Licensing — CPL Requirements",
+    html: `
+      <h3>Types of Pilot Licences (India)</h3>
+      <table>
+        <tr><th>Licence</th><th>Min Age</th><th>Min Flying Hours</th><th>Medical</th></tr>
+        <tr><td>Student Pilot Licence (SPL)</td><td>16 years</td><td>—</td><td>Class 2</td></tr>
+        <tr><td>Private Pilot Licence (PPL)</td><td>17 years</td><td>40 hours total (30 dual, 10 solo)</td><td>Class 2</td></tr>
+        <tr><td>Commercial Pilot Licence (CPL)</td><td>18 years</td><td>200 hours total</td><td>Class 1</td></tr>
+        <tr><td>Airline Transport Pilot Licence (ATPL)</td><td>21 years</td><td>1500 hours total</td><td>Class 1</td></tr>
+      </table>
+      <h3>CPL Flying Hours Breakdown</h3>
+      <ul>
+        <li>Total: <strong>200 hours</strong></li>
+        <li>PIC (Pilot in Command): 100 hours</li>
+        <li>Cross-country PIC: 50 hours</li>
+        <li>Night flying: 10 hours</li>
+        <li>Instrument (hood/simulator): 20 hours</li>
+        <li>Solo cross-country (min 300 NM with 2 full stop landings): Required</li>
+      </ul>
+      <h3>CPL Ground Exams</h3>
+      <ul>
+        <li>5 subjects: Air Regulations, Meteorology, Navigation, Technical General, Technical Specific</li>
+        <li>Plus RTR(A) certificate</li>
+        <li>Pass mark: 70% in each subject</li>
+        <li>Valid: 5 years</li>
+        <li>Registration: Pariksha.dgca.gov.in</li>
+      </ul>
+      <h3>Medical Requirements</h3>
+      <ul>
+        <li><strong>Class 1 Medical:</strong> Required for CPL, renewed annually (6-monthly after 40)</li>
+        <li><strong>Class 2 Medical:</strong> Required for PPL</li>
+        <li>Conducted by DGCA-approved Aviation Medical Examiners (AME)</li>
+        <li>Includes: ECG, vision (6/6 corrected), blood, urine, ENT, general examination</li>
+      </ul>
+    `
+  },
+  {
+    title: "Chapter 6: CAR Sections — Key Rules",
+    html: `
+      <h3>Civil Aviation Requirements (CARs)</h3>
+      <p>CARs are published by DGCA to implement the Aircraft Rules and international standards. They are updated frequently — always check the DGCA website for latest amendments.</p>
+      <h3>Key CAR Sections for DGCA Exam</h3>
+      <table>
+        <tr><th>CAR Section</th><th>Subject</th></tr>
+        <tr><td>CAR Section 2</td><td>Airworthiness — C of A, maintenance, AD compliance</td></tr>
+        <tr><td>CAR Section 3</td><td>Air Transport (scheduled operations)</td></tr>
+        <tr><td>CAR Section 7 (Series B)</td><td>Flight Crew Standards — training, checking, rest periods</td></tr>
+        <tr><td>CAR Section 8</td><td>Aerodrome Standards</td></tr>
+        <tr><td>CAR Section 9</td><td>Personnel Licensing — Issue of licences</td></tr>
+      </table>
+      <h3>Flight Time Limitations (FTL) — CAR 7</h3>
+      <table>
+        <tr><th>Period</th><th>Max Flight Duty Period</th><th>Max Flight Time</th></tr>
+        <tr><td>Any 24 hours</td><td>12 hours (basic)</td><td>8 hours (2 pilots)</td></tr>
+        <tr><td>Any 7 days</td><td>—</td><td>40 hours</td></tr>
+        <tr><td>Any 28 days</td><td>—</td><td>100 hours</td></tr>
+        <tr><td>Any 12 months (calendar year)</td><td>—</td><td>1000 hours</td></tr>
+      </table>
+      <h3>Minimum Rest Requirements</h3>
+      <ul>
+        <li>Minimum rest before any FDP: 10 hours (12 hours for extended operations)</li>
+        <li>Weekly rest: 36 consecutive hours including 2 local nights</li>
+      </ul>
+    `
+  },
+  {
+    title: "Chapter 7: Airworthiness & Documentation",
+    html: `
+      <h3>Certificate of Airworthiness (C of A)</h3>
+      <ul>
+        <li>Issued by DGCA for all Indian-registered aircraft</li>
+        <li>Confirms aircraft meets airworthiness standards</li>
+        <li>Must be valid at all times during flight</li>
+        <li>Renewed annually through continued airworthiness maintenance</li>
+        <li>Suspended if aircraft has accident damage or major modification without approval</li>
+      </ul>
+      <h3>Required Aircraft Documents (IRTE + C)</h3>
+      <ul>
+        <li><strong>I</strong> — Certificate of Insurance</li>
+        <li><strong>R</strong> — Certificate of Registration (VT-XXX)</li>
+        <li><strong>T</strong> — Certificate of Airworthiness (C of A)</li>
+        <li><strong>E</strong> — Aircraft Radio Station Licence</li>
+        <li><strong>+C</strong> — Flight Manual / Pilot's Operating Handbook</li>
+      </ul>
+      <h3>Airworthiness Directives (ADs)</h3>
+      <ul>
+        <li>Mandatory safety instructions issued by the type certificate holder's authority</li>
+        <li>Must be complied with within stated time limit</li>
+        <li>Issued by FAA (for US-type aircraft), EASA, DGCA India</li>
+      </ul>
+      <h3>Registration Marks</h3>
+      <ul>
+        <li>Indian aircraft: <strong>VT-</strong> followed by 3 letters (e.g., VT-ANK)</li>
+        <li>Marks must be displayed on fuselage and wings</li>
+        <li>Foreign aircraft operating in India must display their national marks</li>
+      </ul>
+    `
+  },
+  {
+    title: "Chapter 8: ATC Services — IFR & VFR Procedures",
+    html: `
+      <h3>ATC Services</h3>
+      <ul>
+        <li><strong>ACS (Area Control Service):</strong> Provides separation to IFR flights in CTA</li>
+        <li><strong>TCS (Terminal Control Service):</strong> Approach, departure in TMA</li>
+        <li><strong>Aerodrome Control:</strong> Tower — runway and circuit area</li>
+        <li><strong>FIS (Flight Information Service):</strong> All flights, information only, no separation</li>
+        <li><strong>Alerting Service:</strong> Notifies SAR organisations, all flights in FIR</li>
+      </ul>
+      <h3>IFR Departure — Clearance Items</h3>
+      <div class="formula-box">
+        <div class="formula-title">IFR Clearance — CRAFT</div>
+        C — Clearance limit (usually destination)<br>
+        R — Route (SID and airways)<br>
+        A — Altitude (initial and cruise FL)<br>
+        F — Frequency (departure, first contact)<br>
+        T — Transponder (squawk code)
+      </div>
+      <h3>VFR — Visual Flight Rules</h3>
+      <ul>
+        <li>Pilot responsible for seeing and avoiding other aircraft</li>
+        <li>Cannot fly in IMC (below VMC minima)</li>
+        <li>In India: VFR night requires special approval and aerodrome lighting</li>
+        <li>Special VFR (SVFR): Cleared by ATC to fly below VMC minima in CTR only (vis 1500m min)</li>
+      </ul>
+      <h3>Separation Standards (IFR)</h3>
+      <ul>
+        <li>Vertical separation: 1000 ft below FL290; 2000 ft above FL290 (or RVSM 1000 ft FL290–FL410)</li>
+        <li>Lateral/Longitudinal: Varies by equipment and airspace</li>
+        <li>RVSM (Reduced Vertical Separation Minima): Requires approval, special equipment</li>
+      </ul>
+    `
+  },
+  {
+    title: "Chapter 9: Emergencies, Signals & ICAO Procedures",
+    html: `
+      <h3>Emergency Phases</h3>
+      <table>
+        <tr><th>Phase</th><th>Keyword</th><th>Condition</th></tr>
+        <tr><td>INCERFA</td><td>Uncertainty Phase</td><td>30 min overdue; no communication</td></tr>
+        <tr><td>ALERFA</td><td>Alert Phase</td><td>Overdue, bad weather, pilot reported difficulties</td></tr>
+        <tr><td>DETRESFA</td><td>Distress Phase</td><td>Fuel exhausted, aircraft declared missing</td></tr>
+      </table>
+      <h3>Emergency Signals</h3>
+      <ul>
+        <li><strong>MAYDAY MAYDAY MAYDAY:</strong> Distress (grave and imminent danger, immediate assistance required)</li>
+        <li><strong>PAN PAN PAN:</strong> Urgency (urgent situation, not immediate danger)</li>
+        <li>121.5 MHz: International distress frequency (monitored 24/7)</li>
+        <li>243.0 MHz: Military distress frequency</li>
+      </ul>
+      <h3>Visual Signals — Light Gun</h3>
+      <table>
+        <tr><th>Signal</th><th>Aircraft in Flight</th><th>Aircraft on Ground</th></tr>
+        <tr><td>Steady Green</td><td>Cleared to land</td><td>Cleared for takeoff</td></tr>
+        <tr><td>Flashing Green</td><td>Return to land</td><td>Cleared to taxi</td></tr>
+        <tr><td>Steady Red</td><td>Give way, continue circling</td><td>Stop</td></tr>
+        <tr><td>Flashing Red</td><td>Airport unsafe, do not land</td><td>Taxi clear of runway</td></tr>
+        <tr><td>Flashing White</td><td>Return to start (airfield)</td><td>Return to starting point</td></tr>
+        <tr><td>Alternating R/G</td><td>Exercise extreme caution</td><td>Exercise extreme caution</td></tr>
+      </table>
+      <h3>Radio Failure Procedure</h3>
+      <ul>
+        <li>Squawk <strong>7600</strong> on transponder</li>
+        <li>Fly planned or last assigned route/level</li>
+        <li>At destination: enter CTR at the expected approach time from the flight plan</li>
+        <li>Watch for light gun signals from tower</li>
+        <li>Rock wings (day) / flash landing lights (night) to acknowledge</li>
+      </ul>
+    `
+  },
+  {
+    title: "Chapter 10: Accident Investigation & Safety",
+    html: `
+      <h3>ICAO Annex 13 — Accident Investigation</h3>
+      <ul>
+        <li>Purpose: Prevention of future accidents — NOT to apportion blame or liability</li>
+        <li>State of Occurrence investigates, with participation of State of Registry, State of Operator, State of Design/Manufacture</li>
+      </ul>
+      <h3>Definitions</h3>
+      <ul>
+        <li><strong>Accident:</strong> Occurrence causing fatal/serious injury OR substantial damage to aircraft</li>
+        <li><strong>Serious Incident:</strong> Near miss that almost became an accident</li>
+        <li><strong>Incident:</strong> Any occurrence other than accident related to operation affecting safety</li>
+      </ul>
+      <h3>AAIB — Aircraft Accident Investigation Bureau (India)</h3>
+      <ul>
+        <li>Investigates all civil aviation accidents in India</li>
+        <li>Functions under Ministry of Civil Aviation</li>
+        <li>Publishes final reports with safety recommendations</li>
+      </ul>
+      <h3>Safety Management System (SMS) — Annex 19</h3>
+      <ul>
+        <li>Required for all approved organisations (airlines, ATO, MRO, ANSP)</li>
+        <li>Four pillars: Safety Policy, Safety Risk Management, Safety Assurance, Safety Promotion</li>
+        <li>Confidential reporting systems (e.g., ARMS in India)</li>
+        <li>Just Culture: encourages reporting without blame</li>
+      </ul>
+    `
+  },
+  {
+    title: "Chapter 11: NOTAM, AIP & Aeronautical Information",
+    html: `
+      <h3>AIP — Aeronautical Information Publication</h3>
+      <ul>
+        <li>Published by AAI (Airports Authority of India) — the AIM India AIP</li>
+        <li>Contains permanent aeronautical information: airspace, procedures, aerodromes</li>
+        <li>Divided into: GEN (General), ENR (En Route), AD (Aerodromes)</li>
+        <li>Updated through AIRAC (Aeronautical Information Regulation and Control) cycle: every <strong>28 days</strong></li>
+      </ul>
+      <h3>NOTAM — Notice to Airmen</h3>
+      <ul>
+        <li>Temporary information affecting operations: navaid status, runway closure, airspace restrictions, unusual activities</li>
+        <li><strong>NOTAM A:</strong> Immediate action required</li>
+        <li><strong>NOTAM B:</strong> For pre-flight planning</li>
+        <li><strong>SNOWTAM:</strong> Snow/ice conditions on aerodrome</li>
+        <li><strong>ASHTAM:</strong> Volcanic ash hazard</li>
+      </ul>
+      <h3>AIC — Aeronautical Information Circular</h3>
+      <p>Non-operational information: administrative, statistical, advising rule changes, new procedures. Not NOTAMs.</p>
+      <h3>ATIS — Automatic Terminal Information Service</h3>
+      <ul>
+        <li>Pre-recorded broadcast of aerodrome information (weather, runway in use, NOTAMs)</li>
+        <li>Updated at least hourly or when significant change occurs</li>
+        <li>Each update identified by a sequential letter (Alpha, Bravo, Charlie...)</li>
+        <li>Pilots acknowledge information letter to ATC ("Information Charlie on board")</li>
+      </ul>
+    `
+  }
+];
+
+const list = document.getElementById('chapter-list');
+chapters.forEach((ch, i) => {
+  const li = document.createElement('li');
+  li.className = 'chapter-item';
+  li.id = 'chap-nav-' + i;
+  li.innerHTML = `<span class="chapter-num">${String(i+1).padStart(2,'0')}</span>${ch.title.replace(/^Chapter \d+: /, '')}`;
+  li.onclick = () => loadChapter(i);
+  list.appendChild(li);
+});
+loadChapter(0);
+</script>
+</body>
+</html>

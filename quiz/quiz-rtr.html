@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RTR(A) Quiz | DGCA Prep 2026</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="nav-logo"><span class="logo-icon">✈</span> DGCA PREP</a>
+  <ul class="nav-links">
+    <li><a href="../subjects/rtr.html">RTR(A)</a></li>
+    <li><a href="quiz-home.html">🎯 All Tests</a></li>
+  </ul>
+</nav>
+<div class="quiz-container">
+  <div class="quiz-header">
+    <div class="quiz-subject">📡 RTR(A) — RADIO TELEPHONY</div>
+    <div class="progress-bar" style="flex:1;margin:0 1rem;"><div class="progress-fill" id="quiz-progress-bar" style="width:0%"></div></div>
+    <div class="quiz-progress-text" id="quiz-qnum">Q 1 / 15</div>
+    <div class="timer" id="quiz-timer">1:00</div>
+  </div>
+  <div id="question-area"></div>
+  <div style="display:flex;justify-content:flex-end;margin-top:1rem;">
+    <button class="btn btn-primary" id="next-btn" style="display:none" style="background:var(--accent2)" onclick="quizEngine.next()">→ Next Question</button>
+  </div>
+</div>
+<footer><p>DGCA Prep 2026 · RTR(A) Quiz · Based on ICAO Doc 9432</p></footer>
+<script src="../js/main.js"></script>
+<script>
+const rtrQuestions = [
+  { question: "In the ICAO phonetic alphabet, the letter 'G' is represented by:", options: ["GOLF", "GAMMA", "GEORGE", "GULF"], correct: 0, explanation: "G = GOLF (pronounced GOLF). Common mistakes: J = JULIETT (not JULIET), Q = QUEBEC (not KILO), Y = YANKEE. The phonetic alphabet must be known perfectly for the RTR practical exam." },
+  { question: "The number '9' in aviation radiotelephony is spoken as:", options: ["NINE", "NINER", "NOVO", "NEUN"], correct: 1, explanation: "Number 9 = NIN-ER. This is specifically chosen to avoid confusion with the German/other language pronunciation of 'NINE'. Similarly, 3 = TREE (not THREE), 4 = FOW-ER, 5 = FIFE." },
+  { question: "The phrase 'WILCO' means:", options: ["Will you comply with this instruction?", "I have received your message and will comply", "I agree with your transmission", "Wait — I will call you back"], correct: 1, explanation: "WILCO = 'I have received your message, understand it, and WILL COmply.' It implies ROGER (received all). Never say 'ROGER WILCO' — redundant. WILCO alone is correct. 'STANDBY' means wait; 'AFFIRM' means yes." },
+  { question: "What is the international aeronautical emergency frequency?", options: ["123.45 MHz", "121.5 MHz", "122.8 MHz", "118.0 MHz"], correct: 1, explanation: "121.5 MHz is the International Aeronautical Emergency/Distress frequency, monitored 24/7 by ATC facilities and overflying aircraft. It is also the ELT (Emergency Locator Transmitter) frequency. 243.0 MHz is the military UHF emergency frequency." },
+  { question: "A MAYDAY call is used when:", options: ["There is an urgent situation not immediately threatening life", "There is a navigational problem", "The aircraft is in GRAVE and IMMINENT danger requiring IMMEDIATE assistance", "When fuel is below minimum reserves"], correct: 2, explanation: "MAYDAY (from French 'm'aidez' = help me) is the distress signal. Used ONLY for: grave and imminent danger, immediate assistance required. Examples: engine fire, structural failure, incapacitation of crew. PAN PAN is used for urgent but not immediately life-threatening situations." },
+  { question: "PAN PAN is declared when:", options: ["Aircraft is on fire", "There is an urgent situation but not grave and imminent danger", "Navigation equipment has failed and landing is impossible", "All crew are incapacitated"], correct: 1, explanation: "PAN PAN (from French 'panne' = breakdown) is the urgency signal. Used for: medical emergency on board, lost, minor equipment failure, urgent fuel situation (not yet critical). The aircraft needs priority but not immediate rescue. Repeated three times: 'PAN PAN PAN PAN PAN PAN'." },
+  { question: "The phrase 'SAY AGAIN' means:", options: ["I agree with your last transmission", "Repeat all or specified part of your last transmission", "I did not understand the message", "Go ahead with your message"], correct: 1, explanation: "SAY AGAIN = 'Repeat all (or part) of your last transmission.' Never say 'Repeat' in RTR — it has artillery connotations (fire again). ROGER = received all. 'I SAY AGAIN' = I am repeating my transmission for emphasis." },
+  { question: "Squawk code 7600 indicates:", options: ["Emergency", "Radio failure (NORDO)", "Hijack/Unlawful interference", "Aircraft entering controlled airspace"], correct: 1, explanation: "7600 = Radio failure (NORDO - No Radio). 7700 = General Emergency. 7500 = Hijack/Unlawful interference (never test this code on the ground — it triggers immediate response). 2000 = Entering controlled airspace from uncontrolled airspace without ATC contact." },
+  { question: "ROGER means:", options: ["Yes, I will comply", "I have received ALL of your last transmission", "Correct", "Acknowledged and understood, awaiting reply"], correct: 1, explanation: "ROGER = 'I have received ALL of your last transmission.' It does NOT mean yes, does not mean you will comply, and does not mean the message was correct. AFFIRM = yes, WILCO = received and will comply, CORRECT = what was said is true/accurate." },
+  { question: "Which items MUST be read back to ATC? (Select the best answer)", options: ["All ATC transmissions without exception", "Runway crossing, takeoff, landing clearances; route clearances; level, heading, speed instructions; squawk codes; QNH", "Only runway clearances", "Weather information and NOTAMs only"], correct: 1, explanation: "Mandatory readbacks include: ATC route clearances; clearances to enter/land/takeoff/cross/backtrack runways; runway in use; altimeter settings (QNH); SSR codes; level, heading, speed instructions; transition level. The pilot must repeat these items accurately back to ATC." },
+  { question: "How is the VHF frequency 121.500 MHz spoken in RTR?", options: ["One-two-one-five-hundred", "One TOO WUN DECIMAL FIFE ZE-RO ZE-RO", "One-twenty-one point five", "One TOO WUN FIFE"], correct: 1, explanation: "121.500 MHz = 'WUN TOO WUN DECIMAL FIFE ZE-RO ZE-RO'. Each digit spoken separately; decimal = 'DAY-SEE-MAL'; trailing zeros are included for frequencies. Frequencies below 100 MHz include leading zero: '098.700' = 'ZE-RO NIN-ER AIT DECIMAL SEV-EN ZE-RO ZE-RO'." },
+  { question: "ATIS stands for:", options: ["Air Traffic Information Service", "Automatic Terminal Information Service", "Aerodrome Traffic and Instrument System", "Automated Terminal Instruction Service"], correct: 1, explanation: "ATIS = Automatic Terminal Information Service. A continuous broadcast of recorded aerodrome information (weather, runway in use, NOTAMs) on a dedicated VHF frequency. Updated at least hourly. Each update identified by a sequential letter (Alpha, Bravo... Zulu, then repeat). Pilots acknowledge: 'Information Echo on board'." },
+  { question: "In what order are the elements of a standard initial R/T call?", options: ["Your callsign → station called → message", "Station called → your callsign → message", "Message → station called → your callsign", "Time → station called → your callsign → message"], correct: 1, explanation: "Standard call format: WHO YOU ARE CALLING → WHO YOU ARE → YOUR MESSAGE. Example: 'DELHI GROUND (station called), INDIGO SIX ECHO JULIET (who you are), REQUEST START-UP AND PUSHBACK (message).' On first contact, use full callsign. ATC may abbreviate after initial contact." },
+  { question: "When radio contact is lost (NORDO), a pilot should:", options: ["Immediately declare MAYDAY", "Squawk 7600 and continue to destination via filed flight plan", "Land at nearest aerodrome immediately", "Return to departure aerodrome only"], correct: 1, explanation: "NORDO procedure: 1) Squawk 7600; 2) Transmit on 121.5 (blind transmission); 3) Continue on filed route/last assigned level; 4) At destination, enter circuit at expected approach time from flight plan; 5) Watch for light gun signals. Rock wings (day) or flash lights (night) to acknowledge." },
+  { question: "The VHF aviation communication band ranges from:", options: ["88–108 MHz", "108–118 MHz", "118–136.975 MHz", "136–150 MHz"], correct: 2, explanation: "VHF aviation communications band: 118.000 to 136.975 MHz. (108–117.95 MHz is reserved for navigation — VOR/ILS). Channel spacing is 25 kHz (standard) or 8.33 kHz (Europe and some areas). India primarily uses 25 kHz spacing." }
+];
+startQuiz('RTR(A)', rtrQuestions);
+</script>
+</body>
+</html>

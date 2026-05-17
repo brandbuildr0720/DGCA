@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Air Navigation | DGCA Prep 2026</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="nav-logo"><span class="logo-icon">✈</span> DGCA PREP</a>
+  <ul class="nav-links">
+    <li><a href="navigation.html" class="active">Navigation</a></li>
+    <li><a href="meteorology.html">Meteorology</a></li>
+    <li><a href="regulations.html">Air Regs</a></li>
+    <li><a href="technical.html">Technical</a></li>
+    <li><a href="technical-specific.html">Tech Specific</a></li>
+    <li><a href="rtr.html">RTR(A)</a></li>
+    <li><a href="../quiz/quiz-home.html">🎯 Mock Tests</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="../index.html">🏠 Home</a>
+  <a href="meteorology.html">🌤 Meteorology</a>
+  <a href="regulations.html">📋 Air Regulations</a>
+  <a href="technical.html">⚙️ Technical</a>
+  <a href="rtr.html">📡 RTR(A)</a>
+  <a href="../quiz/quiz-home.html">🎯 Mock Tests</a>
+</div>
+
+<div class="subject-page">
+  <div class="subject-hero" style="--subject-color:#00d4ff">
+    <div class="subject-hero-header">
+      <div class="subject-icon-big">🧭</div>
+      <div class="subject-meta">
+        <h1>Air Navigation</h1>
+        <p>Earth geometry, magnetism, dead reckoning, radio navigation, performance & fuel planning</p>
+        <div class="subject-badges">
+          <span class="badge badge-blue">60 Questions</span>
+          <span class="badge badge-gold">2 Hours</span>
+          <span class="badge badge-orange">70% Pass Mark</span>
+          <span class="badge badge-blue">R.K. Bali + Oxford M13</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+      <a href="../quiz/quiz-nav.html" class="btn btn-primary">🎯 Take Navigation Quiz</a>
+      <a href="../index.html" class="btn btn-outline">← All Subjects</a>
+    </div>
+  </div>
+
+  <div class="chapters-container">
+    <!-- Chapter Nav -->
+    <div class="chapter-nav">
+      <div class="chapter-nav-title">Chapters</div>
+      <ul class="chapter-list" id="chapter-list"></ul>
+    </div>
+
+    <!-- Content -->
+    <div class="chapter-content">
+      <div class="content-header">
+        <div class="content-title" id="content-title">Select a chapter</div>
+        <button class="btn btn-outline" onclick="markDone('nav', currentChapter)" style="font-size:0.75rem;padding:0.4rem 0.8rem;">✓ Mark Done</button>
+      </div>
+      <div class="content-body" id="chapter-content">
+        <p style="color:var(--text-muted)">Click a chapter on the left to begin studying.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>DGCA Prep 2026 · Air Navigation · Based on R.K. Bali & Oxford Aviation Academy</p>
+</footer>
+
+<script src="../js/main.js"></script>
+<script>
+chapters = [
+  {
+    title: "Chapter 1: The Earth — Shape, Poles & Coordinates",
+    html: `
+      <h3>Shape of the Earth</h3>
+      <p>The Earth is not a perfect sphere. It is an <strong>oblate spheroid</strong> — slightly flattened at the poles and bulging at the equator. For navigation purposes, we treat it as a perfect sphere.</p>
+      <ul>
+        <li>Equatorial radius ≈ <span class="code-inline">6378 km</span></li>
+        <li>Polar radius ≈ <span class="code-inline">6357 km</span></li>
+        <li>Mean radius ≈ <span class="code-inline">6371 km</span></li>
+      </ul>
+      <h3>Great Circles & Small Circles</h3>
+      <p>A <strong>Great Circle</strong> is any circle whose plane passes through the centre of the Earth. It divides the Earth into two equal hemispheres. The Equator and all meridians are great circles.</p>
+      <p>A <strong>Small Circle</strong> has its plane NOT passing through the Earth's centre. Parallels of latitude (except the Equator) are small circles.</p>
+      <div class="info-box">
+        <div class="info-label">📌 EXAM KEY POINT</div>
+        The shortest distance between two points on Earth is along the <strong>Great Circle</strong> route. This is also called the orthodrome.
+      </div>
+      <h3>Rhumb Line (Loxodrome)</h3>
+      <p>A Rhumb Line is a line that crosses all meridians at the same angle. It appears as a straight line on a Mercator chart but is a spiral on the Earth's surface. It is NOT the shortest distance (except along Equator or meridians).</p>
+      <h3>Latitude & Longitude</h3>
+      <ul>
+        <li><strong>Latitude:</strong> Angular distance N or S of Equator (0° to 90°)</li>
+        <li><strong>Longitude:</strong> Angular distance E or W of Prime Meridian/Greenwich (0° to 180°)</li>
+        <li>1° of latitude = 60 NM</li>
+        <li>1 minute of latitude = 1 NM</li>
+      </ul>
+      <div class="formula-box">
+        <div class="formula-title">Key Conversion</div>
+        1 Nautical Mile = 1852 metres = 1 minute of arc of latitude<br>
+        1 Statute Mile = 1609 metres<br>
+        1 NM = 1.152 Statute Miles
+      </div>
+    `
+  },
+  {
+    title: "Chapter 2: Magnetism & the Compass",
+    html: `
+      <h3>Earth's Magnetic Field</h3>
+      <p>The Earth acts like a giant bar magnet. The magnetic poles do not coincide with the geographic poles. The <strong>North Magnetic Pole</strong> is currently near northern Canada.</p>
+      <h3>Variation (Magnetic Variation)</h3>
+      <p>The angle between <strong>True North</strong> and <strong>Magnetic North</strong> at any given location. Shown on charts as isogonals (lines of equal variation).</p>
+      <div class="formula-box">
+        <div class="formula-title">Variation Formula</div>
+        Magnetic Heading = True Heading ± Variation<br>
+        "Variation West, Magnetic Best (add)"<br>
+        "Variation East, Magnetic Least (subtract)"<br><br>
+        M = T + W (West variation)<br>
+        M = T − E (East variation)
+      </div>
+      <h3>Deviation</h3>
+      <p>The angle between Magnetic North and the direction a compass points, caused by the aircraft's own magnetic fields (engines, wiring, etc.). Shown on a <strong>Deviation Card</strong> in the cockpit.</p>
+      <div class="formula-box">
+        <div class="formula-title">Full Compass Formula — TVMDC</div>
+        True → Variation → Magnetic → Deviation → Compass<br><br>
+        Compass Heading = Magnetic Heading ± Deviation<br>
+        Magnetic Heading = True Heading ± Variation
+      </div>
+      <div class="info-box">
+        <div class="info-label">📌 REMEMBER — TVMDC</div>
+        <strong>T</strong>rue <strong>V</strong>irgins <strong>M</strong>ake <strong>D</strong>ull <strong>C</strong>ompanions (add Westerly, subtract Easterly errors when going from True to Compass)
+      </div>
+      <h3>Types of Compasses</h3>
+      <ul>
+        <li><strong>Direct Reading Compass (DRC):</strong> Basic magnetic compass with float & bowl.</li>
+        <li><strong>Remote Reading Compass (Gyro-Flux Gate):</strong> More accurate, uses flux detector.</li>
+        <li><strong>Turning & Acceleration Errors:</strong> DRC shows false readings in turns & acceleration.</li>
+      </ul>
+      <div class="warning-box">
+        <div class="warn-label">⚠️ Compass Errors</div>
+        ANDS rule for acceleration: <strong>A</strong>ccelerate <strong>N</strong>orth / <strong>D</strong>ecelerate <strong>S</strong>outh (in Northern Hemisphere on East/West headings). Turning errors — compass lags in turns, with max error on N/S headings.
+      </div>
+    `
+  },
+  {
+    title: "Chapter 3: Aviation Charts & Projections",
+    html: `
+      <h3>Map Projections — Key Types</h3>
+      <p>No flat map can perfectly represent the curved Earth. Different projections are used for different purposes in aviation.</p>
+      <h3>1. Mercator Projection</h3>
+      <ul>
+        <li>Cylindrical projection, Earth projected onto cylinder touching at Equator</li>
+        <li><strong>Rhumb lines appear as straight lines</strong> — ideal for plotting courses at constant heading</li>
+        <li>Scale increases with latitude — NOT equal area</li>
+        <li>Great circles appear as curves (except Equator and meridians)</li>
+        <li>Used for: WACs, en-route charts for low latitudes, weather charts</li>
+      </ul>
+      <h3>2. Lambert Conformal Conic</h3>
+      <ul>
+        <li>Cone placed over Earth, intersecting at two standard parallels</li>
+        <li><strong>Great circles appear almost as straight lines</strong> — ideal for route planning</li>
+        <li>Scale is constant along standard parallels; least distortion between them</li>
+        <li>Used for: ICAO area charts, SIDs/STARs, IFR approach plates</li>
+      </ul>
+      <h3>3. Polar Stereographic</h3>
+      <ul>
+        <li>Used for high-latitude navigation (above 70°N/S)</li>
+        <li>Great circles appear as straight lines near the pole</li>
+      </ul>
+      <div class="info-box">
+        <div class="info-label">📌 EXAM KEY</div>
+        On a Lambert chart: Scale is correct at standard parallels, too small between them, too large outside. The convergency of meridians on the chart equals that on the Earth at the parallel of origin.
+      </div>
+      <h3>ICAO Chart Scale</h3>
+      <table>
+        <tr><th>Chart Type</th><th>Scale</th><th>Use</th></tr>
+        <tr><td>World Aeronautical Chart (WAC)</td><td>1:1,000,000</td><td>En-route, VFR</td></tr>
+        <tr><td>Topographic Charts</td><td>1:500,000</td><td>Local area, VFR</td></tr>
+        <tr><td>Terminal Area Chart</td><td>1:250,000</td><td>Approach, TMA</td></tr>
+        <tr><td>Approach Charts</td><td>1:100,000</td><td>Instrument approach</td></tr>
+      </table>
+    `
+  },
+  {
+    title: "Chapter 4: Dead Reckoning Navigation",
+    html: `
+      <h3>Dead Reckoning (DR) — The Foundation</h3>
+      <p>DR navigation is estimating your position based on a known starting point, using heading, speed, time, and wind. It is the backbone of all navigation before and between radio fixes.</p>
+      <h3>Key Terms</h3>
+      <ul>
+        <li><strong>True Airspeed (TAS):</strong> Speed of aircraft through the air mass</li>
+        <li><strong>Groundspeed (GS):</strong> Speed over the ground = TAS corrected for wind</li>
+        <li><strong>Track (TR):</strong> Actual path over the ground</li>
+        <li><strong>Heading (HDG):</strong> Direction aircraft is pointed (nose)</li>
+        <li><strong>Wind Correction Angle (WCA):</strong> Angle between heading and track</li>
+        <li><strong>Drift:</strong> Angle between heading and track (same as WCA)</li>
+      </ul>
+      <div class="formula-box">
+        <div class="formula-title">The Triangle of Velocities</div>
+        Track + Groundspeed = Heading + TAS + Wind Vector<br><br>
+        Heading = Track + WCA (Port/Starboard)<br>
+        Groundspeed = TAS ± headwind/tailwind component
+      </div>
+      <h3>The 1-in-60 Rule</h3>
+      <p>For every 1° of error, the aircraft is 1 NM off track for every 60 NM flown.</p>
+      <div class="formula-box">
+        <div class="formula-title">Track Error Calculation</div>
+        Track Error Angle (TEA) = (Distance Off Track × 60) ÷ Distance Flown<br><br>
+        Closing Angle = (Distance Off Track × 60) ÷ Distance To Go<br><br>
+        Total Correction = TEA + Closing Angle
+      </div>
+      <h3>ETA Calculation</h3>
+      <div class="formula-box">
+        <div class="formula-title">Time-Speed-Distance</div>
+        Time = Distance ÷ Groundspeed<br>
+        Distance = Groundspeed × Time<br>
+        Groundspeed = Distance ÷ Time<br><br>
+        (All in NM, Knots, Hours)
+      </div>
+      <div class="info-box">
+        <div class="info-label">✈ CRP-5 / E6B Usage</div>
+        In the DGCA exam, a CRP-5 flight computer is allowed for navigation calculations. Practice: TAS from IAS, WCA, GS, fuel calculations, and TSD problems until you can solve each in under 2 minutes.
+      </div>
+    `
+  },
+  {
+    title: "Chapter 5: Wind & Fuel Planning",
+    html: `
+      <h3>Wind — Effect on Navigation</h3>
+      <p>Wind causes drift. A crosswind component pushes the aircraft sideways; a headwind/tailwind changes groundspeed. Accurate wind correction is essential for precise navigation.</p>
+      <h3>Wind Component Calculation</h3>
+      <div class="formula-box">
+        <div class="formula-title">Wind Components</div>
+        Headwind Component = Wind Speed × cos(Angle between wind and runway/track)<br>
+        Crosswind Component = Wind Speed × sin(Angle between wind and runway/track)<br><br>
+        Example: Wind 270/20, Runway 250<br>
+        Angle = 270 - 250 = 20°<br>
+        HW = 20 × cos20° = 18.8 kts<br>
+        XW = 20 × sin20° = 6.8 kts
+      </div>
+      <h3>Fuel Planning</h3>
+      <p>Fuel planning is critical and heavily tested. Know the ICAO/DGCA fuel requirements for IFR and VFR flights.</p>
+      <table>
+        <tr><th>Fuel Component</th><th>Description</th></tr>
+        <tr><td>Trip Fuel</td><td>Fuel from takeoff to landing at destination</td></tr>
+        <tr><td>Contingency Fuel</td><td>5% of trip fuel (IFR) for unforeseen circumstances</td></tr>
+        <tr><td>Alternate Fuel</td><td>Fuel from destination to alternate airport</td></tr>
+        <tr><td>Final Reserve</td><td>30 min at holding speed (turboprop/jet) / 45 min (piston VFR)</td></tr>
+        <tr><td>Additional Fuel</td><td>At captain's discretion for unusual routing/weather</td></tr>
+        <tr><td>Taxi Fuel</td><td>Ground movement before takeoff</td></tr>
+      </table>
+      <div class="formula-box">
+        <div class="formula-title">Minimum Block Fuel</div>
+        Block Fuel = Taxi + Trip + Contingency + Alternate + Final Reserve<br><br>
+        Endurance = Total Usable Fuel ÷ Fuel Flow Rate
+      </div>
+      <h3>Point of No Return (PNR) / Point of Equal Time (PET)</h3>
+      <div class="formula-box">
+        <div class="formula-title">PET (Equal Time Point)</div>
+        PET Distance = (Total Distance × GS Home) ÷ (GS Out + GS Home)<br><br>
+        PNR Distance = (Total Fuel Available × GS Out × GS Home) ÷ (Fuel Flow × (GS Out + GS Home))
+      </div>
+    `
+  },
+  {
+    title: "Chapter 6: Altimetry & Altitude Measurement",
+    html: `
+      <h3>Altimeter Types & Definitions</h3>
+      <table>
+        <tr><th>Term</th><th>Reference Datum</th><th>Use</th></tr>
+        <tr><td>Altitude</td><td>Mean Sea Level (QNH)</td><td>En-route flight, ATC clearances</td></tr>
+        <tr><td>Height</td><td>Aerodrome elevation / terrain</td><td>Local operations, circuit</td></tr>
+        <tr><td>Elevation</td><td>MSL</td><td>Terrain, obstacles on charts</td></tr>
+        <tr><td>Flight Level (FL)</td><td>1013.25 hPa (QNE)</td><td>Above Transition Altitude</td></tr>
+        <tr><td>Pressure Altitude</td><td>1013.25 hPa</td><td>Performance calculations</td></tr>
+        <tr><td>Density Altitude</td><td>Pressure altitude corrected for non-ISA temp</td><td>Performance (critical!)</td></tr>
+      </table>
+      <h3>Altimeter Settings</h3>
+      <ul>
+        <li><strong>QNH:</strong> Local sea-level pressure. Altimeter reads altitude above MSL.</li>
+        <li><strong>QFE:</strong> Airfield atmospheric pressure. Altimeter reads height above aerodrome.</li>
+        <li><strong>QNE:</strong> Standard 1013.25 hPa. Used above Transition Altitude → Flight Levels.</li>
+      </ul>
+      <div class="formula-box">
+        <div class="formula-title">Altimeter Setting Corrections</div>
+        Increase in QNH by 1 hPa → Altimeter reads ~28 ft HIGHER<br>
+        Temperature Correction: Altimeters under-read in cold air (dense air)<br><br>
+        True Altitude = Indicated Alt ± ISA Temp Deviation correction
+      </div>
+      <h3>Transition Altitude & Transition Level</h3>
+      <ul>
+        <li><strong>Transition Altitude (TA):</strong> Altitude below which QNH is used (in India: 14,000 ft)</li>
+        <li><strong>Transition Level (TL):</strong> Lowest available FL above TA</li>
+        <li><strong>Transition Layer:</strong> Airspace between TA and TL</li>
+      </ul>
+      <div class="info-box">
+        <div class="info-label">📌 India-Specific</div>
+        In India, Transition Altitude is <strong>14,000 ft</strong>. Below this, use QNH. At/Above the Transition Level, set 1013.25 hPa and use Flight Levels.
+      </div>
+    `
+  },
+  {
+    title: "Chapter 7: Radio Navigation — ADF & NDB",
+    html: `
+      <h3>ADF — Automatic Direction Finder</h3>
+      <p>The ADF receives signals from Non-Directional Beacons (NDB) and indicates the bearing to the station relative to the aircraft's nose (Relative Bearing).</p>
+      <h3>NDB — Non-Directional Beacon</h3>
+      <ul>
+        <li>Frequency range: <span class="code-inline">190–1750 kHz</span> (LF/MF band)</li>
+        <li>Identified by 2–3 letter Morse code</li>
+        <li>Range: up to 200 NM for high-power NDBs</li>
+      </ul>
+      <h3>Bearing Types</h3>
+      <div class="formula-box">
+        <div class="formula-title">ADF Bearing Calculations</div>
+        Relative Bearing (RB) = Angle from aircraft nose to NDB (clockwise, 0°–360°)<br><br>
+        Magnetic Bearing TO station (QDM) = MH + RB<br>
+        Magnetic Bearing FROM station (QDR) = QDM + 180° (reciprocal)<br><br>
+        True Bearing = Magnetic Bearing ± Variation<br><br>
+        If answer > 360°, subtract 360°
+      </div>
+      <h3>Tracking to/from an NDB</h3>
+      <ul>
+        <li>To track TO: Steer QDM applying wind correction</li>
+        <li>No wind homing: Keep RB at 0° (fly towards station)</li>
+        <li>Station passage: ADF needle swings from 0° to 180°</li>
+      </ul>
+      <div class="warning-box">
+        <div class="warn-label">⚠️ ADF Errors</div>
+        Night effect (static at twilight), coastal refraction, thunderstorm interference, precipitation static, terrain effect. ADF is least reliable of all nav aids.
+      </div>
+    `
+  },
+  {
+    title: "Chapter 8: VOR — VHF Omnidirectional Range",
+    html: `
+      <h3>VOR Fundamentals</h3>
+      <p>VOR provides magnetic bearing information from the ground station in all 360 directions. It is far more accurate and reliable than NDB/ADF.</p>
+      <ul>
+        <li>Frequency: <span class="code-inline">108–117.95 MHz</span> (VHF band)</li>
+        <li>Identified by 3-letter Morse code + voice ID</li>
+        <li>Range: Line of Sight (LoS) ~200 NM at high altitude, ~50 NM at low altitude</li>
+        <li>Accuracy: ±2°</li>
+      </ul>
+      <h3>VOR Cockpit Instrument — CDI / HSI</h3>
+      <ul>
+        <li><strong>OBS (Omni Bearing Selector):</strong> Set desired radial/track</li>
+        <li><strong>CDI (Course Deviation Indicator):</strong> Shows left/right deviation from selected radial</li>
+        <li><strong>TO/FROM Flag:</strong> Shows if flying towards (TO) or away (FROM) the station</li>
+        <li>Full-scale deflection = 10° from selected course (2 dots = 10°, 1 dot = 5°)</li>
+      </ul>
+      <div class="formula-box">
+        <div class="formula-title">Radials & Bearings</div>
+        A VOR <strong>Radial</strong> is a magnetic bearing FROM the station (numbered 001–360°)<br><br>
+        To fly TO the station: Set inbound course (reciprocal of radial) on OBS, TO flag shows<br>
+        To fly FROM the station: Set radial on OBS, FROM flag shows<br><br>
+        VOR/DME Fix = VOR Radial + DME distance
+      </div>
+      <h3>DVOR vs CVOR</h3>
+      <ul>
+        <li><strong>CVOR (Conventional VOR):</strong> Station rotates reference signal</li>
+        <li><strong>DVOR (Doppler VOR):</strong> More accurate, less site effect. India uses both.</li>
+      </ul>
+      <div class="info-box">
+        <div class="info-label">📌 VOR Errors</div>
+        Scalloping (terrain/prop modulation), VOR propagation (LoS only), site error, bends in airways, fading at long range.
+      </div>
+    `
+  },
+  {
+    title: "Chapter 9: ILS — Instrument Landing System",
+    html: `
+      <h3>ILS Components</h3>
+      <p>The ILS provides precise 3D guidance (lateral + vertical + distance) during approach and landing. It is a precision approach aid.</p>
+      <table>
+        <tr><th>Component</th><th>Frequency</th><th>Function</th></tr>
+        <tr><td>Localizer (LOC)</td><td>108–111.95 MHz</td><td>Lateral guidance (runway centreline)</td></tr>
+        <tr><td>Glideslope (GS)</td><td>329–335 MHz</td><td>Vertical guidance (3° glidepath)</td></tr>
+        <tr><td>Outer Marker (OM)</td><td>75 MHz</td><td>Fix ~4–7 NM from threshold (blue light, 2 dashes/sec)</td></tr>
+        <tr><td>Middle Marker (MM)</td><td>75 MHz</td><td>~0.5–1 NM from threshold (amber, alt dots/dashes)</td></tr>
+        <tr><td>Inner Marker (IM)</td><td>75 MHz</td><td>Threshold area (white, 6 dots/sec)</td></tr>
+      </table>
+      <h3>ILS Categories</h3>
+      <table>
+        <tr><th>Category</th><th>Decision Height</th><th>RVR / Visibility</th></tr>
+        <tr><td>CAT I</td><td>200 ft AGL</td><td>800m RVR / 550m with HIAL</td></tr>
+        <tr><td>CAT II</td><td>100 ft AGL</td><td>350m RVR</td></tr>
+        <tr><td>CAT IIIA</td><td>50 ft AGL / 0 ft</td><td>200m RVR</td></tr>
+        <tr><td>CAT IIIB</td><td>0 ft</td><td>50–200m RVR</td></tr>
+        <tr><td>CAT IIIC</td><td>0 ft</td><td>0 RVR (no current standard)</td></tr>
+      </table>
+      <div class="formula-box">
+        <div class="formula-title">Standard Glideslope</div>
+        Standard ILS Glidepath: 3° (can be 2.5° to 3.5° for obstacle clearance)<br>
+        Above glidepath = above centreline on GS indicator (dot goes down)<br>
+        Below glidepath = dot goes up<br><br>
+        Rate of Descent ≈ GS (knots) × 5.2 ft/min (for 3° GP)
+      </div>
+    `
+  },
+  {
+    title: "Chapter 10: DME, RNAV & GPS",
+    html: `
+      <h3>DME — Distance Measuring Equipment</h3>
+      <ul>
+        <li>Frequency: <span class="code-inline">962–1213 MHz</span> (UHF band)</li>
+        <li>Provides <strong>slant range</strong> distance to the ground station</li>
+        <li>Paired with VOR (co-located). Identified by same call sign as VOR.</li>
+        <li>When overhead or very close to station, reads <strong>slant range error</strong></li>
+      </ul>
+      <div class="formula-box">
+        <div class="formula-title">Slant Range Correction</div>
+        True Ground Distance² = DME Distance² − (Aircraft Height)²<br><br>
+        Significant error only when aircraft is high and close to station<br>
+        Rule: Error negligible when distance > altitude in NM
+      </div>
+      <h3>RNAV — Area Navigation</h3>
+      <p>RNAV allows aircraft to fly on any desired flight path within the coverage of ground nav aids, GPS, or inertial navigation. Aircraft do not need to fly directly to/from a VOR.</p>
+      <ul>
+        <li><strong>RNAV 5 / B-RNAV:</strong> ±5 NM accuracy (95% of time) — basic en-route</li>
+        <li><strong>RNAV 1 / P-RNAV:</strong> ±1 NM — TMA/STAR operations</li>
+        <li><strong>RNP 0.3:</strong> ±0.3 NM — approach operations</li>
+      </ul>
+      <h3>GPS — Global Positioning System</h3>
+      <ul>
+        <li>US military system (24+ satellites in MEO at 20,200 km)</li>
+        <li>Accuracy: ~5–15 m (civilian, with SBAS)</li>
+        <li>SBAS (India: GAGAN) improves accuracy for precision approaches</li>
+        <li>Minimum 4 satellites needed for 3D position fix</li>
+        <li>RAIM (Receiver Autonomous Integrity Monitoring) for GPS integrity in aviation</li>
+      </ul>
+      <div class="info-box">
+        <div class="info-label">📌 GAGAN — India's SBAS</div>
+        <strong>GAGAN</strong> (GPS Aided Geo Augmented Navigation) is India's satellite-based augmentation system. It provides LPV (Localizer Performance with Vertical guidance) approach capability equivalent to CAT I ILS at many Indian airports.
+      </div>
+    `
+  },
+  {
+    title: "Chapter 11: Radar — SSR, PSR & TCAS",
+    html: `
+      <h3>Primary Surveillance Radar (PSR)</h3>
+      <p>Transmits radio pulses and detects the reflected return from aircraft. Does not require airborne equipment. Provides range and bearing only. Used for ground-based target detection.</p>
+      <h3>Secondary Surveillance Radar (SSR) — Transponder</h3>
+      <ul>
+        <li>Ground interrogates on <span class="code-inline">1030 MHz</span>, aircraft replies on <span class="code-inline">1090 MHz</span></li>
+        <li>Provides: Squawk code, altitude (Mode C), callsign (Mode S), ADS-B data</li>
+      </ul>
+      <table>
+        <tr><th>Mode</th><th>Info Provided</th></tr>
+        <tr><td>Mode A</td><td>4-digit squawk code (identity)</td></tr>
+        <tr><td>Mode C</td><td>Pressure altitude</td></tr>
+        <tr><td>Mode S</td><td>Individual aircraft address + ACAS data</td></tr>
+      </table>
+      <h3>Special Squawk Codes</h3>
+      <table>
+        <tr><th>Code</th><th>Meaning</th></tr>
+        <tr><td>7700</td><td>Emergency</td></tr>
+        <tr><td>7600</td><td>Radio failure (NORDO)</td></tr>
+        <tr><td>7500</td><td>Unlawful interference (hijack)</td></tr>
+        <tr><td>2000</td><td>Entering controlled airspace from uncontrolled</td></tr>
+        <tr><td>1200</td><td>VFR (USA); India uses assigned codes</td></tr>
+      </table>
+      <h3>TCAS — Traffic Collision Avoidance System</h3>
+      <ul>
+        <li><strong>Traffic Advisory (TA):</strong> "Traffic, Traffic" — visual alert, be prepared to manoeuvre</li>
+        <li><strong>Resolution Advisory (RA):</strong> Specific manoeuvre command — <strong>MUST be followed</strong> even if contradicts ATC</li>
+        <li>Required on all commercial aircraft > 5700 kg MTOM in India</li>
+      </ul>
+    `
+  },
+  {
+    title: "Chapter 12: Performance — Takeoff & Landing",
+    html: `
+      <h3>Performance — Key Speeds</h3>
+      <table>
+        <tr><th>Speed</th><th>Definition</th></tr>
+        <tr><td>Vs (Vs1)</td><td>Stall speed in clean configuration</td></tr>
+        <tr><td>Vso</td><td>Stall speed in landing configuration</td></tr>
+        <tr><td>V1</td><td>Takeoff Decision Speed — after this, continue takeoff</td></tr>
+        <tr><td>Vr</td><td>Rotation Speed — pull back on controls</td></tr>
+        <tr><td>V2</td><td>Takeoff Safety Speed — min speed after 35 ft screen</td></tr>
+        <tr><td>Vx</td><td>Best Angle of Climb (max altitude gain per unit distance)</td></tr>
+        <tr><td>Vy</td><td>Best Rate of Climb (max altitude gain per unit time)</td></tr>
+        <tr><td>Va</td><td>Design Manoeuvring Speed — max for full control deflection</td></tr>
+        <tr><td>Vne</td><td>Never Exceed Speed (red line)</td></tr>
+        <tr><td>Vfe</td><td>Max Flap Extended Speed</td></tr>
+        <tr><td>Vlo / Vle</td><td>Max for gear operation / gear extended</td></tr>
+      </table>
+      <h3>Density Altitude Effect on Performance</h3>
+      <div class="callout callout-danger">
+        <div class="callout-icon">⚠️</div>
+        <div>High density altitude = high elevation + high temperature + high humidity = LESS DENSE AIR → Longer takeoff run, reduced climb rate, reduced engine power, longer landing distance. Critical for Indian operations (Shimla, Leh, Dehradun in summer).</div>
+      </div>
+      <div class="formula-box">
+        <div class="formula-title">Pressure Altitude & Density Altitude</div>
+        Pressure Altitude = Indicated Altitude + (1013 - QNH) × 28 ft<br><br>
+        Density Altitude = Pressure Altitude + (ISA Temperature Deviation × 120 ft/°C)<br><br>
+        ISA Temperature = 15°C - (2°C × altitude in 1000 ft)
+      </div>
+    `
+  },
+  {
+    title: "Chapter 13: Weight & Balance",
+    html: `
+      <h3>Why Weight & Balance Matters</h3>
+      <p>An overweight or out-of-balance aircraft is dangerous. Exceeding limits degrades performance, stability and structural integrity.</p>
+      <h3>Key Terms</h3>
+      <ul>
+        <li><strong>Centre of Gravity (CG):</strong> The point where all weight is considered to act</li>
+        <li><strong>Datum:</strong> Reference point from which all arm measurements are taken (often firewall or nose)</li>
+        <li><strong>Arm:</strong> Distance from datum to item (in inches or feet)</li>
+        <li><strong>Moment:</strong> Weight × Arm</li>
+        <li><strong>Forward CG limit:</strong> Too far forward → nose heavy, difficult to flare</li>
+        <li><strong>Aft CG limit:</strong> Too far aft → pitch unstable, may be unrecoverable</li>
+      </ul>
+      <div class="formula-box">
+        <div class="formula-title">CG Calculation</div>
+        Total Moment = Sum of (Weight × Arm) for all items<br>
+        Total Weight = Sum of all weights<br>
+        CG = Total Moment ÷ Total Weight<br><br>
+        Check CG is within the Forward and Aft CG limits at that weight
+      </div>
+      <h3>Weight Terminology</h3>
+      <table>
+        <tr><th>Term</th><th>Definition</th></tr>
+        <tr><td>MTOM (MTOW)</td><td>Max certified takeoff mass</td></tr>
+        <tr><td>MZFM (MZFW)</td><td>Max zero fuel mass (no usable fuel)</td></tr>
+        <tr><td>MLM (MLW)</td><td>Max certified landing mass</td></tr>
+        <tr><td>BOW / BEM</td><td>Basic Operating Weight/Mass (empty + crew + equipment)</td></tr>
+        <tr><td>TOW</td><td>Actual takeoff weight</td></tr>
+        <tr><td>Landing Weight</td><td>TOW − Trip Fuel</td></tr>
+      </table>
+    `
+  },
+  {
+    title: "Chapter 14: ICAO Flight Plans & ATC",
+    html: `
+      <h3>ICAO Flight Plan — Item 15 (Route)</h3>
+      <p>The ICAO flight plan is filed before every IFR and most VFR flights. Understanding the format is essential for the DGCA exam.</p>
+      <h3>Flight Plan Items</h3>
+      <table>
+        <tr><th>Item</th><th>Content</th></tr>
+        <tr><td>Item 7</td><td>Aircraft ID / Callsign</td></tr>
+        <tr><td>Item 8</td><td>Flight Rules (I/V/Y/Z) and Type of Flight (G/N/S/M)</td></tr>
+        <tr><td>Item 9</td><td>Number of aircraft, type, wake turbulence (L/M/H/J)</td></tr>
+        <tr><td>Item 10</td><td>Equipment (COM/NAV/SSR)</td></tr>
+        <tr><td>Item 13</td><td>Departure aerodrome + time</td></tr>
+        <tr><td>Item 15</td><td>Cruising speed, level, and route</td></tr>
+        <tr><td>Item 16</td><td>Destination aerodrome, EET, alternates</td></tr>
+        <tr><td>Item 18</td><td>Other information (STS, PBN, DAT, etc.)</td></tr>
+        <tr><td>Item 19</td><td>Endurance, POB, emergency radio, survival equipment</td></tr>
+      </table>
+      <h3>ATC Services & Phraseology</h3>
+      <ul>
+        <li><strong>ACS (Area Control Service):</strong> En-route IFR</li>
+        <li><strong>TMA (Terminal Control Area):</strong> Approaches and departures</li>
+        <li><strong>Aerodrome Control:</strong> Tower — takeoffs, landings, ground movement</li>
+        <li><strong>ATIS:</strong> Automatic Terminal Information Service (broadcast weather info)</li>
+      </ul>
+      <div class="info-box">
+        <div class="info-label">📌 Wake Turbulence Categories (RECAT)</div>
+        <strong>J — Super:</strong> A380, AN-124<br>
+        <strong>H — Heavy:</strong> B747, B777, A330 (MTOW > 136,000 kg)<br>
+        <strong>M — Medium:</strong> B737, A320 (7000–136,000 kg)<br>
+        <strong>L — Light:</strong> &lt; 7000 kg
+      </div>
+    `
+  }
+];
+
+// Build chapter nav
+const list = document.getElementById('chapter-list');
+chapters.forEach((ch, i) => {
+  const li = document.createElement('li');
+  li.className = 'chapter-item';
+  li.id = 'chap-nav-' + i;
+  li.innerHTML = `<span class="chapter-num">${String(i+1).padStart(2,'0')}</span>${ch.title.replace(/^Chapter \d+: /, '')}`;
+  li.onclick = () => loadChapter(i);
+  list.appendChild(li);
+});
+
+// Load first chapter
+loadChapter(0);
+</script>
+</body>
+</html>

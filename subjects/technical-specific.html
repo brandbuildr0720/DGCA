@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technical Specific | DGCA Prep 2026</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="nav-logo"><span class="logo-icon">✈</span> DGCA PREP</a>
+  <ul class="nav-links">
+    <li><a href="navigation.html">Navigation</a></li>
+    <li><a href="meteorology.html">Meteorology</a></li>
+    <li><a href="regulations.html">Air Regs</a></li>
+    <li><a href="technical.html">Technical</a></li>
+    <li><a href="technical-specific.html" class="active">Tech Specific</a></li>
+    <li><a href="rtr.html">RTR(A)</a></li>
+    <li><a href="../quiz/quiz-home.html">🎯 Mock Tests</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobile-menu"><a href="../index.html">🏠 Home</a></div>
+
+<div class="subject-page">
+  <div class="subject-hero" style="--subject-color:#a855f7">
+    <div class="subject-hero-header">
+      <div class="subject-icon-big">🛩</div>
+      <div class="subject-meta">
+        <h1>Technical Specific</h1>
+        <p>Aircraft-type knowledge — POH, limitations, performance, emergencies (Cessna 172/152 focus)</p>
+        <div class="subject-badges">
+          <span class="badge badge-blue">40 Questions</span>
+          <span class="badge badge-gold">60 Minutes</span>
+          <span class="badge badge-orange">70% Pass Mark</span>
+          <span class="badge badge-blue">POH / Flight Manual</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+      <a href="../quiz/quiz-home.html" class="btn btn-primary" style="background:#a855f7;">🎯 Take Quiz</a>
+      <a href="../index.html" class="btn btn-outline">← All Subjects</a>
+    </div>
+  </div>
+
+  <div class="callout callout-warn" style="margin-bottom:1.5rem;">
+    <div class="callout-icon">⚠️</div>
+    <div><strong style="color:var(--gold);">Important:</strong> Technical Specific is based on the actual aircraft you train on. The PRIMARY reference is your aircraft's <strong>Pilot Operating Handbook (POH) / Aircraft Flight Manual (AFM)</strong>. Content below covers the most common training aircraft — Cessna 172 Skyhawk. Check your training organisation for the specific aircraft used at your FTO.</div>
+  </div>
+
+  <div class="chapters-container">
+    <div class="chapter-nav">
+      <div class="chapter-nav-title">Chapters</div>
+      <ul class="chapter-list" id="chapter-list"></ul>
+    </div>
+    <div class="chapter-content">
+      <div class="content-header">
+        <div class="content-title" id="content-title">Select a chapter</div>
+        <button class="btn btn-outline" onclick="markDone('techspec', currentChapter)" style="font-size:0.75rem;padding:0.4rem 0.8rem;">✓ Mark Done</button>
+      </div>
+      <div class="content-body" id="chapter-content"></div>
+    </div>
+  </div>
+</div>
+<footer><p>DGCA Prep 2026 · Technical Specific · Reference your Aircraft POH/AFM</p></footer>
+<script src="../js/main.js"></script>
+<script>
+chapters = [
+  {
+    title: "Chapter 1: Cessna 172 — General Description",
+    html: `
+      <h3>Cessna 172 Skyhawk — Overview</h3>
+      <p>The Cessna 172 is the most widely used training aircraft globally and the most common aircraft for DGCA Tech Specific exams in India. It is a single-engine, high-wing, tricycle gear, four-seat aircraft.</p>
+      <table>
+        <tr><th>Feature</th><th>Specification (C172S)</th></tr>
+        <tr><td>Engine</td><td>Lycoming IO-360-L2A, 180 HP (fuel-injected)</td></tr>
+        <tr><td>Propeller</td><td>Fixed-pitch, 2-blade, 76" diameter</td></tr>
+        <tr><td>Seats</td><td>4</td></tr>
+        <tr><td>Wing Span</td><td>36 ft</td></tr>
+        <tr><td>Length</td><td>27 ft 2 in</td></tr>
+        <tr><td>Height</td><td>8 ft 11 in</td></tr>
+        <tr><td>Fuel Capacity</td><td>56 US gallons total (53 usable)</td></tr>
+        <tr><td>Fuel Type</td><td>AVGAS 100LL (blue)</td></tr>
+        <tr><td>Oil Capacity</td><td>8 quarts (min 6 quarts for flight)</td></tr>
+        <tr><td>Electrical System</td><td>28V DC (alternator + battery)</td></tr>
+      </table>
+    `
+  },
+  {
+    title: "Chapter 2: Cessna 172 — Limitations",
+    html: `
+      <h3>Airspeed Limitations (C172S)</h3>
+      <table>
+        <tr><th>Speed</th><th>KIAS</th><th>Colour Code</th></tr>
+        <tr><td>Vne (Never Exceed)</td><td>163 KIAS</td><td>Red radial line</td></tr>
+        <tr><td>Vno (Max Structural Cruise)</td><td>129 KIAS</td><td>Top of Green arc</td></tr>
+        <tr><td>Va (Manoeuvring) at MTOW</td><td>105 KIAS</td><td>—</td></tr>
+        <tr><td>Vfe (Max Flap Extended)</td><td>85 KIAS (all flap positions)</td><td>Top of White arc</td></tr>
+        <tr><td>Best Rate of Climb (Vy)</td><td>74 KIAS</td><td>—</td></tr>
+        <tr><td>Best Angle of Climb (Vx)</td><td>65 KIAS</td><td>—</td></tr>
+        <tr><td>Glide (Best)</td><td>68 KIAS</td><td>—</td></tr>
+        <tr><td>Approach (Normal)</td><td>65–75 KIAS</td><td>—</td></tr>
+        <tr><td>Stall (Flaps up, power off)</td><td>48 KIAS</td><td>Bottom of Green arc</td></tr>
+        <tr><td>Stall (Flaps down, power off)</td><td>40 KIAS</td><td>Bottom of White arc</td></tr>
+      </table>
+      <h3>Weight Limitations</h3>
+      <table>
+        <tr><th>Item</th><th>Value</th></tr>
+        <tr><td>Maximum Takeoff Weight (MTOW)</td><td>2550 lbs (1157 kg)</td></tr>
+        <tr><td>Maximum Landing Weight</td><td>2550 lbs (same as MTOW)</td></tr>
+        <tr><td>Maximum Baggage (Aft)</td><td>120 lbs</td></tr>
+        <tr><td>Usable Fuel</td><td>53 US gallons = 318 lbs</td></tr>
+      </table>
+      <h3>Operational Limits</h3>
+      <ul>
+        <li>Maximum operating altitude: <strong>14,000 ft MSL</strong> (service ceiling)</li>
+        <li>Approved for: Day/Night VFR; IFR (if equipped)</li>
+        <li>NOT approved for: Aerobatics, intentional spins (unless specific category)</li>
+        <li>Crosswind limit: 15 kts demonstrated</li>
+      </ul>
+    `
+  },
+  {
+    title: "Chapter 3: Performance Charts — Takeoff & Landing",
+    html: `
+      <h3>Reading Performance Charts</h3>
+      <p>Performance charts in the POH must be read carefully. Most use pressure altitude and temperature (OAT) as inputs. Always use the conservative side of the chart.</p>
+      <h3>Takeoff Distance</h3>
+      <ul>
+        <li>From: Pressure altitude + OAT → Ground roll distance + Distance to clear 50 ft obstacle</li>
+        <li>Factors that INCREASE takeoff distance: High elevation, high temperature (high density alt), headwind decreases, soft/wet runway, uphill slope</li>
+        <li>Headwind: 10% decrease in distance per 9 kts headwind (approx)</li>
+        <li>Tailwind: 10% increase per 2 kts tailwind</li>
+      </ul>
+      <div class="formula-box">
+        <div class="formula-title">Chart Reading Process</div>
+        1. Find Pressure Altitude (from altimeter at 1013)<br>
+        2. Interpolate for OAT<br>
+        3. Read ground roll and 50 ft obstacle distance<br>
+        4. Apply corrections for wind, slope, runway surface
+      </div>
+      <h3>Landing Distance</h3>
+      <ul>
+        <li>Normal approach: 65 KIAS over 50 ft threshold</li>
+        <li>Short field: 61 KIAS, full flaps</li>
+        <li>Landing charts give: Ground roll + Total distance over 50 ft</li>
+        <li>Same corrections as takeoff for wind, elevation, temperature</li>
+      </ul>
+      <h3>Cruise Performance</h3>
+      <ul>
+        <li>At 75% power: ~122 KTAS, fuel burn ~8.5 GPH at 8000 ft ISA</li>
+        <li>Lean mixture to peak EGT then enrich slightly for cruise</li>
+        <li>Range (no reserve): ~640 NM; Endurance: ~5+ hrs</li>
+      </ul>
+    `
+  },
+  {
+    title: "Chapter 4: Weight & Balance — C172 Calculations",
+    html: `
+      <h3>C172 Weight & Balance — Loading</h3>
+      <p>Always calculate W&B before flight. An out-of-CG aircraft is dangerous even if under MTOW.</p>
+      <h3>Datum & Arm Locations (C172S)</h3>
+      <table>
+        <tr><th>Station</th><th>Arm (inches from datum)</th></tr>
+        <tr><td>Datum</td><td>Firewall (leading edge of wing)</td></tr>
+        <tr><td>Pilot seat (front)</td><td>+37 inches</td></tr>
+        <tr><td>Rear passenger seats</td><td>+73 inches</td></tr>
+        <tr><td>Fuel (wing tanks)</td><td>+48 inches</td></tr>
+        <tr><td>Aft baggage</td><td>+95 inches</td></tr>
+      </table>
+      <h3>Sample W&B Calculation</h3>
+      <table>
+        <tr><th>Item</th><th>Weight (lbs)</th><th>Arm (in)</th><th>Moment (lb-in)</th></tr>
+        <tr><td>Basic Empty Weight</td><td>1663</td><td>40.9</td><td>68,017</td></tr>
+        <tr><td>Pilot + Copilot</td><td>340</td><td>37</td><td>12,580</td></tr>
+        <tr><td>Rear Passengers</td><td>300</td><td>73</td><td>21,900</td></tr>
+        <tr><td>Fuel (40 gal × 6 lbs)</td><td>240</td><td>48</td><td>11,520</td></tr>
+        <tr><td>Baggage</td><td>50</td><td>95</td><td>4,750</td></tr>
+        <tr><td><strong>TOTALS</strong></td><td><strong>2593</strong></td><td>—</td><td><strong>118,767</strong></td></tr>
+      </table>
+      <p><strong>CG = 118,767 ÷ 2593 = 45.8 inches</strong></p>
+      <div class="warning-box">
+        <div class="warn-label">⚠️ This example exceeds MTOW (2550 lbs)!</div>
+        Remove 43 lbs of fuel (approx 7 gallons) → Weight: 2550 lbs. Recalculate moment and CG. Verify CG is within limits shown in the POH envelope diagram.
+      </div>
+    `
+  },
+  {
+    title: "Chapter 5: Emergency Procedures — C172",
+    html: `
+      <h3>Engine Failure After Takeoff</h3>
+      <ol style="color:var(--text-muted);font-size:0.88rem;line-height:2;">
+        <li>Airspeed → ESTABLISH GLIDE (68 KIAS)</li>
+        <li>Fuel shutoff valve → ON</li>
+        <li>Mixture → RICH</li>
+        <li>Carburetor heat → WARM (if applicable)</li>
+        <li>Primer → IN AND LOCKED</li>
+        <li>Ignition → BOTH (or START if propeller stopped)</li>
+        <li>Electric fuel pump → ON</li>
+        <li>If still no restart: MAYDAY on 121.5; land ahead, avoid turns below 500 ft AGL</li>
+      </ol>
+      <div class="warning-box">
+        <div class="warn-label">⚠️ Golden Rule — Engine Failure After Takeoff</div>
+        NEVER turn back to the runway below 1000 ft AGL (the "impossible turn"). Land ahead or within 30° either side of straight ahead. More accidents occur from turning back than from landing straight ahead.
+      </div>
+      <h3>Engine Fire on Ground</h3>
+      <ol style="color:var(--text-muted);font-size:0.88rem;line-height:2;">
+        <li>Mixture → IDLE CUT-OFF</li>
+        <li>Fuel shutoff valve → OFF</li>
+        <li>Master switch → OFF</li>
+        <li>Ignition → OFF</li>
+        <li>Brakes → APPLY — Evacuate!</li>
+        <li>Fire extinguisher → USE from upwind</li>
+      </ol>
+      <h3>Forced Landing (Best Glide — 68 KIAS)</h3>
+      <ul>
+        <li>Best glide: <strong>68 KIAS</strong> (gives max distance)</li>
+        <li>Glide ratio: approximately 9:1 (9 NM per 1000 ft AGL)</li>
+        <li>Select field: Into wind, long, hard surface preferred; avoid power lines</li>
+        <li>Transmit MAYDAY, squawk 7700, flaps as required for field clearance</li>
+      </ul>
+    `
+  }
+];
+
+const list = document.getElementById('chapter-list');
+chapters.forEach((ch, i) => {
+  const li = document.createElement('li');
+  li.className = 'chapter-item';
+  li.id = 'chap-nav-' + i;
+  li.innerHTML = `<span class="chapter-num">${String(i+1).padStart(2,'0')}</span>${ch.title.replace(/^Chapter \d+: /, '')}`;
+  li.onclick = () => loadChapter(i);
+  list.appendChild(li);
+});
+loadChapter(0);
+</script>
+</body>
+</html>

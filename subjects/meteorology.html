@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aviation Meteorology | DGCA Prep 2026</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="nav-logo"><span class="logo-icon">✈</span> DGCA PREP</a>
+  <ul class="nav-links">
+    <li><a href="navigation.html">Navigation</a></li>
+    <li><a href="meteorology.html" class="active">Meteorology</a></li>
+    <li><a href="regulations.html">Air Regs</a></li>
+    <li><a href="technical.html">Technical</a></li>
+    <li><a href="technical-specific.html">Tech Specific</a></li>
+    <li><a href="rtr.html">RTR(A)</a></li>
+    <li><a href="../quiz/quiz-home.html">🎯 Mock Tests</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="../index.html">🏠 Home</a>
+  <a href="navigation.html">🧭 Navigation</a>
+  <a href="regulations.html">📋 Air Regulations</a>
+  <a href="technical.html">⚙️ Technical</a>
+  <a href="rtr.html">📡 RTR(A)</a>
+</div>
+
+<div class="subject-page">
+  <div class="subject-hero" style="--subject-color:#00ff88">
+    <div class="subject-hero-header">
+      <div class="subject-icon-big">🌤</div>
+      <div class="subject-meta">
+        <h1>Aviation Meteorology</h1>
+        <p>Atmosphere, pressure, winds, clouds, icing, thunderstorms, METAR/TAF, Indian monsoon</p>
+        <div class="subject-badges">
+          <span class="badge badge-blue">50 Questions</span>
+          <span class="badge badge-gold">90 Minutes</span>
+          <span class="badge badge-orange">70% Pass Mark</span>
+          <span class="badge badge-blue">R.K. Bali · I.C. Joshi · Oxford M9</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+      <a href="../quiz/quiz-met.html" class="btn btn-primary">🎯 Take Meteorology Quiz</a>
+      <a href="../index.html" class="btn btn-outline">← All Subjects</a>
+    </div>
+  </div>
+
+  <div class="chapters-container">
+    <div class="chapter-nav">
+      <div class="chapter-nav-title">Chapters</div>
+      <ul class="chapter-list" id="chapter-list"></ul>
+    </div>
+    <div class="chapter-content">
+      <div class="content-header">
+        <div class="content-title" id="content-title">Select a chapter</div>
+        <button class="btn btn-outline" onclick="markDone('met', currentChapter)" style="font-size:0.75rem;padding:0.4rem 0.8rem;">✓ Mark Done</button>
+      </div>
+      <div class="content-body" id="chapter-content">
+        <p style="color:var(--text-muted)">Click a chapter on the left to begin studying.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>DGCA Prep 2026 · Aviation Meteorology · Based on R.K. Bali, I.C. Joshi & Oxford Aviation</p>
+</footer>
+
+<script src="../js/main.js"></script>
+<script>
+chapters = [
+  {
+    title: "Chapter 1: The Atmosphere — Structure & ISA",
+    html: `
+      <h3>Layers of the Atmosphere</h3>
+      <table>
+        <tr><th>Layer</th><th>Altitude</th><th>Lapse Rate</th><th>Notes</th></tr>
+        <tr><td>Troposphere</td><td>0–11 km (36,000 ft)</td><td>−2°C/1000 ft (DALR)<br>−1.98°C/1000 ft (SALR)</td><td>Weather occurs here; most flying</td></tr>
+        <tr><td>Tropopause</td><td>~11 km</td><td>0</td><td>Boundary; temperature constant ~−56.5°C</td></tr>
+        <tr><td>Stratosphere</td><td>11–50 km</td><td>Isothermal then warming</td><td>Ozone layer at 25km; clear air</td></tr>
+        <tr><td>Mesosphere</td><td>50–85 km</td><td>Cooling</td><td>—</td></tr>
+        <tr><td>Thermosphere</td><td>85–600 km</td><td>Warming</td><td>Ionosphere here; radio reflections</td></tr>
+      </table>
+      <h3>International Standard Atmosphere (ISA)</h3>
+      <div class="formula-box">
+        <div class="formula-title">ISA Values — Must Memorise</div>
+        Sea Level Temperature: +15°C<br>
+        Sea Level Pressure: 1013.25 hPa (29.92 inHg)<br>
+        Sea Level Density: 1.225 kg/m³<br>
+        Temperature Lapse Rate: −2°C per 1000 ft (−6.5°C per 1000 m)<br>
+        Speed of Sound at MSL: 661.5 kts (1225 km/h)<br>
+        Tropopause: 36,089 ft (11,000 m) — Temp: −56.5°C<br>
+        Pressure decreases by ~1 hPa per 28 ft near sea level
+      </div>
+      <h3>Atmospheric Composition</h3>
+      <ul>
+        <li>Nitrogen: 78%</li>
+        <li>Oxygen: 21%</li>
+        <li>Argon: ~0.9%</li>
+        <li>CO₂, water vapour, ozone: trace amounts</li>
+      </ul>
+      <div class="info-box">
+        <div class="info-label">📌 Tropopause Height Variation</div>
+        The Tropopause is HIGHER over the Equator (~60,000 ft) and LOWER over the Poles (~25,000 ft). In India, it varies between 50,000–55,000 ft in summer. Jet streams are found near the tropopause.
+      </div>
+    `
+  },
+  {
+    title: "Chapter 2: Pressure, Temperature & Density",
+    html: `
+      <h3>Atmospheric Pressure</h3>
+      <p>Pressure decreases with altitude. At sea level: 1013.25 hPa. Pressure halves roughly every 18,000 ft.</p>
+      <h3>Pressure Systems</h3>
+      <ul>
+        <li><strong>High Pressure (Anticyclone):</strong> Descending air, divergence at surface, clear skies, light winds. Winds flow clockwise (NH).</li>
+        <li><strong>Low Pressure (Depression/Cyclone):</strong> Rising air, convergence at surface, bad weather, clouds, rain. Winds flow anticlockwise (NH).</li>
+      </ul>
+      <h3>Buys-Ballot's Law</h3>
+      <div class="info-box">
+        <div class="info-label">📌 Key Law</div>
+        "In the Northern Hemisphere, if you stand with your back to the wind, low pressure is to your LEFT." (In Southern Hemisphere: low is to your right)
+      </div>
+      <h3>Temperature</h3>
+      <ul>
+        <li><strong>Inversion:</strong> Temperature INCREASES with altitude (reversal of normal lapse rate). Traps pollution/fog. Common at night near surface.</li>
+        <li><strong>Isothermal Layer:</strong> Temperature remains constant with altitude.</li>
+        <li><strong>Environmental Lapse Rate (ELR):</strong> Actual observed change of temperature with altitude.</li>
+      </ul>
+      <h3>Stability & Instability</h3>
+      <ul>
+        <li><strong>Stable Atmosphere:</strong> ELR < DALR. Rising air cools quickly and returns. Smooth, stratiform clouds, poor visibility, steady rain.</li>
+        <li><strong>Unstable Atmosphere:</strong> ELR > DALR. Rising air continues rising. Cumuliform clouds, thunderstorms, good visibility between showers.</li>
+        <li><strong>DALR:</strong> 3°C/1000 ft (dry adiabatic lapse rate)</li>
+        <li><strong>SALR:</strong> ~1.5°C/1000 ft (saturated adiabatic, varies)</li>
+      </ul>
+    `
+  },
+  {
+    title: "Chapter 3: Winds — Surface, Upper & Local",
+    html: `
+      <h3>Wind Causes</h3>
+      <p>Wind is the horizontal movement of air from high to low pressure, modified by the Coriolis force. Geostrophic wind balances the pressure gradient force and Coriolis effect (free atmosphere, above 2000 ft AGL).</p>
+      <h3>Surface vs Upper Winds</h3>
+      <ul>
+        <li><strong>Surface Wind:</strong> Backed (rotated anticlockwise NH) due to friction. ~30° to isobars, towards low pressure.</li>
+        <li><strong>Upper Wind (Geostrophic):</strong> Parallel to isobars. Veers (clockwise NH) with altitude.</li>
+        <li><strong>Veering:</strong> Clockwise change in wind direction</li>
+        <li><strong>Backing:</strong> Anticlockwise change in wind direction</li>
+      </ul>
+      <h3>Jet Streams</h3>
+      <ul>
+        <li>Strong, narrow bands of wind near the tropopause (100–200+ kts)</li>
+        <li><strong>Polar Front Jet:</strong> 25,000–35,000 ft, 30–70°N/S, greatest influence on aviation</li>
+        <li><strong>Subtropical Jet:</strong> 35,000–45,000 ft, 20–30°N — affects India</li>
+        <li>Associated with <strong>Clear Air Turbulence (CAT)</strong></li>
+      </ul>
+      <h3>Local Wind Effects</h3>
+      <table>
+        <tr><th>Wind</th><th>Cause</th><th>Example</th></tr>
+        <tr><td>Sea Breeze</td><td>Land heats faster in day → air rises → sea fills in</td><td>Mumbai coast mornings</td></tr>
+        <tr><td>Land Breeze</td><td>Land cools faster at night → offshore flow</td><td>Coastal nights</td></tr>
+        <tr><td>Valley Wind</td><td>Slopes heat during day → upslope flow</td><td>Himalayan valleys</td></tr>
+        <tr><td>Mountain Wave</td><td>Air flowing over mountains → standing waves</td><td>Leh area, dangerous turbulence</td></tr>
+        <tr><td>Fohn Effect</td><td>Moist air rises, loses moisture, descends warm & dry</td><td>Lee side of mountains</td></tr>
+      </table>
+    `
+  },
+  {
+    title: "Chapter 4: Clouds — Types, Formation & Aviation Hazards",
+    html: `
+      <h3>Cloud Classification</h3>
+      <table>
+        <tr><th>Family</th><th>Genus</th><th>Approximate Base</th></tr>
+        <tr><td>High (above 20,000 ft)</td><td>Cirrus (Ci), Cirrocumulus (Cc), Cirrostratus (Cs)</td><td>20,000–40,000 ft</td></tr>
+        <tr><td>Middle (6500–23,000 ft)</td><td>Altocumulus (Ac), Altostratus (As)</td><td>6,500–23,000 ft</td></tr>
+        <tr><td>Low (below 6500 ft)</td><td>Stratus (St), Stratocumulus (Sc), Nimbostratus (Ns)</td><td>0–6,500 ft</td></tr>
+        <tr><td>Vertical Development</td><td>Cumulus (Cu), Cumulonimbus (Cb)</td><td>1,000–6,000 ft (base)</td></tr>
+      </table>
+      <h3>Cumulonimbus — The Most Dangerous Cloud</h3>
+      <div class="warning-box">
+        <div class="warn-label">⚠️ CB — Avoid At All Costs</div>
+        Cumulonimbus (Cb) is associated with: severe turbulence, hail (at all altitudes), lightning, icing, microburst/windshear, tornadoes, heavy rain, sudden visibility reduction. <strong>Never fly into a Cb.</strong> Deviate at least 20 NM in cruise; 5 NM at low altitude.
+      </div>
+      <h3>Cloud Base Estimation</h3>
+      <div class="formula-box">
+        <div class="formula-title">Lifting Condensation Level (LCL)</div>
+        Approximate Cloud Base = (Surface Temp − Dewpoint) × 400 ft<br><br>
+        Example: Temp 30°C, Dewpoint 18°C → Base = 12 × 400 = 4800 ft AGL
+      </div>
+      <h3>Aviation Cloud Hazards</h3>
+      <ul>
+        <li><strong>Icing in cloud:</strong> Supercooled water droplets (0°C to −40°C)</li>
+        <li><strong>Reduced visibility:</strong> Low stratus / fog</li>
+        <li><strong>Turbulence:</strong> In and near Cb, mountain waves, jet streams</li>
+        <li><strong>Microbursts:</strong> Downburst in/near Cb — severe windshear on approach</li>
+      </ul>
+    `
+  },
+  {
+    title: "Chapter 5: Precipitation, Fog & Visibility",
+    html: `
+      <h3>Precipitation Types</h3>
+      <table>
+        <tr><th>Type</th><th>Formation</th><th>Hazard</th></tr>
+        <tr><td>Rain (RA)</td><td>Melting snowflakes/coalescence</td><td>Reduced visibility, hydroplaning</td></tr>
+        <tr><td>Drizzle (DZ)</td><td>Small drops from stratus</td><td>Very low visibility</td></tr>
+        <tr><td>Snow (SN)</td><td>Ice crystals below 0°C all the way down</td><td>Runway contamination, icing</td></tr>
+        <tr><td>Freezing Rain (FZRA)</td><td>Supercooled rain freezes on contact</td><td>Severe icing — very dangerous</td></tr>
+        <tr><td>Hail (GR)</td><td>Updrafts in Cb carry ice up repeatedly</td><td>Airframe damage, engine damage</td></tr>
+        <tr><td>Ice Pellets (PL)</td><td>Refrozen raindrops</td><td>Icing below freezing layer</td></tr>
+      </table>
+      <h3>Fog Types</h3>
+      <ul>
+        <li><strong>Radiation Fog:</strong> Clear night, calm wind, moist surface. Common in river valleys. Burns off after sunrise. Common at DEL, BOM, CCU in winter.</li>
+        <li><strong>Advection Fog:</strong> Warm moist air moves over cold surface. Sea fog. Persistent.</li>
+        <li><strong>Frontal Fog:</strong> Rain evaporating below warm front saturates cold air.</li>
+        <li><strong>Hill/Upslope Fog:</strong> Moist air cools as it rises over terrain.</li>
+        <li><strong>Steam Fog / Arctic Sea Smoke:</strong> Cold air over warm water.</li>
+      </ul>
+      <div class="info-box">
+        <div class="info-label">📌 Delhi Winter Fog (VIDP)</div>
+        Dense radiation fog from November to February frequently closes VIDP. CAT IIIA/B ILS operations are used. Fog forms after sunset, worst at 0300–0800 local. This is extensively covered in I.C. Joshi for Indian pilots.
+      </div>
+      <h3>Visibility Definitions</h3>
+      <ul>
+        <li><strong>Meteorological Visibility (MOR):</strong> Range at which black objects visible against horizon in daylight</li>
+        <li><strong>RVR (Runway Visual Range):</strong> Range pilot sees runway markings/lights in takeoff/landing direction</li>
+        <li>RVR is measured by transmissometers at threshold, mid-point, stop end</li>
+      </ul>
+    `
+  },
+  {
+    title: "Chapter 6: Icing — Types & Hazards",
+    html: `
+      <h3>Aircraft Icing — A Critical Hazard</h3>
+      <p>Ice accumulation on airfoils disrupts airflow, increases weight, reduces lift, and can be fatal if not managed.</p>
+      <h3>Types of Structural Ice</h3>
+      <table>
+        <tr><th>Type</th><th>Temperature Range</th><th>Characteristics</th><th>Danger Level</th></tr>
+        <tr><td>Clear (Glaze) Ice</td><td>0°C to −10°C</td><td>Transparent, hard, smooth, difficult to detect</td><td>Very High</td></tr>
+        <tr><td>Rime Ice</td><td>−10°C to −30°C</td><td>Milky white, rough, brittle, easily removed</td><td>Medium</td></tr>
+        <tr><td>Mixed Ice</td><td>0°C to −15°C</td><td>Combination of clear and rime</td><td>High</td></tr>
+      </table>
+      <h3>Icing Intensity (PIREP)</h3>
+      <ul>
+        <li><strong>Trace:</strong> Barely perceptible, de-icing not needed</li>
+        <li><strong>Light:</strong> De-icing reduces or controls accumulation</li>
+        <li><strong>Moderate:</strong> De-icing may not control; diversion considered</li>
+        <li><strong>Severe:</strong> Rate exceeds de-icing capacity — IMMEDIATE action needed</li>
+      </ul>
+      <h3>Other Icing Types</h3>
+      <ul>
+        <li><strong>Carburettor Icing:</strong> Even in +20°C, high humidity. Venturi effect cools below 0°C. Indicated by RPM drop. Apply carb heat.</li>
+        <li><strong>Induction Icing:</strong> Ice on air intake filter.</li>
+        <li><strong>Engine icing:</strong> Intake guide vane icing in turbines.</li>
+      </ul>
+      <div class="callout callout-danger">
+        <div class="callout-icon">❄️</div>
+        <div><strong style="color:var(--danger);">Critical zone:</strong> Maximum icing occurs at temperatures between <strong>0°C and −10°C</strong> (highest concentration of supercooled droplets). Avoid flight in cloud in this temperature range unless equipped with de-icing/anti-icing.</div>
+      </div>
+    `
+  },
+  {
+    title: "Chapter 7: Thunderstorms & Windshear",
+    html: `
+      <h3>Thunderstorm Life Cycle</h3>
+      <ul>
+        <li><strong>Cumulus Stage:</strong> Updrafts only, cloud builds. Duration: 10–15 min</li>
+        <li><strong>Mature Stage:</strong> Both updrafts AND downdrafts coexist. Lightning, heavy rain, hail. Most dangerous. Duration: 15–30 min</li>
+        <li><strong>Dissipating Stage:</strong> Downdrafts dominate, anvil top forms, rain decreases</li>
+      </ul>
+      <h3>Thunderstorm Types</h3>
+      <ul>
+        <li><strong>Airmass (Heat) Thunderstorm:</strong> Isolated, afternoon heating. Common in India May–September.</li>
+        <li><strong>Frontal Thunderstorm:</strong> Along cold fronts, in squall lines</li>
+        <li><strong>Orographic Thunderstorm:</strong> Hills force moist air up — common in Western Ghats, Himalayan foothills</li>
+        <li><strong>MCC (Mesoscale Convective Complex):</strong> Organised system over Indian plains in monsoon</li>
+      </ul>
+      <h3>Windshear</h3>
+      <p>Change of wind speed and/or direction over short distance. Most dangerous during approach and takeoff.</p>
+      <ul>
+        <li><strong>Low-Level Windshear (LLWS):</strong> Below 2000 ft AGL near thunderstorms or fronts</li>
+        <li><strong>Microburst:</strong> Intense downdraft hit ground, spreads outward. On approach: headwind increase then tailwind decrease → sink rate increases rapidly</li>
+      </ul>
+      <div class="warning-box">
+        <div class="warn-label">⚠️ Microburst Recovery</div>
+        If microburst encountered on approach: TOGA (full power), rotate to go-around attitude, retract flaps as required. Priority is to arrest sink rate.
+      </div>
+    `
+  },
+  {
+    title: "Chapter 8: Fronts — Weather & Flying",
+    html: `
+      <h3>Fronts — Definition</h3>
+      <p>A front is the boundary between two air masses of different temperature and/or humidity. Most significant weather occurs along fronts.</p>
+      <h3>Cold Front</h3>
+      <ul>
+        <li>Cold air pushes under warm air → steep slope (1:50 to 1:100)</li>
+        <li>Cumulonimbus along the front</li>
+        <li>Weather: Heavy showers, thunderstorms, turbulence, good visibility between showers</li>
+        <li>Moves fast (20–35 kts); narrow belt of bad weather</li>
+        <li>After passage: Wind veers (NH), temperature drops, pressure rises, visibility improves</li>
+      </ul>
+      <h3>Warm Front</h3>
+      <ul>
+        <li>Warm air rises gently over cold air → gentle slope (1:150 to 1:300)</li>
+        <li>Cloud sequence: Ci → Cs → As → Ns (approaching front)</li>
+        <li>Weather: Persistent rain, low cloud, poor visibility, fog, drizzle</li>
+        <li>Wide belt (100–200 NM ahead of surface front)</li>
+        <li>After passage: Wind veers, temperature rises, pressure stabilises</li>
+      </ul>
+      <h3>Occluded Front</h3>
+      <p>When cold front catches up with warm front, the warm air is lifted completely. Weather similar to both fronts depending on type (cold or warm occlusion).</p>
+      <div class="info-box">
+        <div class="info-label">📌 Fronts in India</div>
+        True mid-latitude fronts are rare over Indian subcontinent due to tropical environment. <strong>Western Disturbances</strong> (extra-tropical cyclones from Mediterranean) bring winter rain/snow to NW India. The <strong>ITCZ</strong> (Inter-Tropical Convergence Zone) plays a similar role as fronts in tropics.
+      </div>
+    `
+  },
+  {
+    title: "Chapter 9: The Indian Monsoon",
+    html: `
+      <h3>The Monsoon — Critical Indian Aviation Topic</h3>
+      <p>The Indian monsoon is unique and heavily tested in DGCA exams. R.K. Bali devotes significant coverage to it. Know it thoroughly.</p>
+      <h3>Southwest (Summer) Monsoon</h3>
+      <ul>
+        <li>Onset: Kerala coast around <strong>1 June</strong>, covers India by mid-July</li>
+        <li>Withdrawal: NW India by September, leaves Kerala by late November</li>
+        <li>Caused by: Intense heating of land → low pressure over NW India → moist maritime SW wind drawn in from Indian Ocean</li>
+        <li>Arabian Sea branch and Bay of Bengal branch</li>
+      </ul>
+      <h3>Aviation Hazards During Monsoon</h3>
+      <div class="warning-box">
+        <div class="warn-label">⚠️ Monsoon Flying Hazards</div>
+        Deep convection (Cb to 50,000+ ft), embedded thunderstorms in stratiform cloud (worst hazard), heavy rain, severe turbulence, severe icing, windshear near Cb, reduced visibility in heavy rain, low cloud ceilings especially on Western Ghats.
+      </div>
+      <h3>Northeast (Winter) Monsoon</h3>
+      <ul>
+        <li>October–March; dry NE flow over most of India</li>
+        <li>Brings rain to SE India (Tamil Nadu, Andhra Pradesh)</li>
+        <li>Period when fog is common in North India</li>
+      </ul>
+      <h3>Western Disturbances</h3>
+      <ul>
+        <li>Extra-tropical cyclones from Mediterranean moving east</li>
+        <li>Bring rain/snowfall to J&K, Himachal, Punjab, Rajasthan</li>
+        <li>November–February; associated with fog and low ceilings over North India plains</li>
+      </ul>
+    `
+  },
+  {
+    title: "Chapter 10: Tropical Cyclones & Severe Local Storms",
+    html: `
+      <h3>Tropical Cyclones</h3>
+      <p>Intense low-pressure systems that develop over warm tropical oceans (SST > 26.5°C). Called <strong>Cyclones</strong> in Indian Ocean, Hurricanes in Atlantic, Typhoons in Pacific.</p>
+      <h3>Cyclone Structure</h3>
+      <ul>
+        <li><strong>Eye:</strong> Calm centre, clear, sinking air, 20–40 km diameter</li>
+        <li><strong>Eye Wall:</strong> Strongest winds, most intense Cb, worst turbulence and rain</li>
+        <li><strong>Outer bands:</strong> Spiral cloud bands, heavy rain</li>
+      </ul>
+      <h3>Indian Bay of Bengal Cyclones</h3>
+      <ul>
+        <li>Most active: April–May and October–December</li>
+        <li>Typically recurve NW then NE, making landfall on Odisha/Andhra/Tamil Nadu coast</li>
+        <li>Pre-cyclone squall (Kal Baisakhi) — common in Bengal in April–May</li>
+        <li>Airports affected: MAA, HYD, BBI, CCU</li>
+      </ul>
+      <h3>Thunderstorm Hazards — Dust Devils & Haboobs</h3>
+      <ul>
+        <li><strong>Dust Devils:</strong> Small whirlwinds over hot dry surfaces in Rajasthan/Gujarat. Summer afternoons.</li>
+        <li><strong>Haboob:</strong> Sand/dust storm from gust front of collapsing thunderstorm. Rajasthan, Gujarat. Zero visibility. Severe threat to aircraft on ground.</li>
+        <li><strong>Kal Baisakhi (Nor'westers):</strong> Violent pre-monsoon squalls in Bengal. April–May. Associated with Cb, hail, strong winds.</li>
+      </ul>
+    `
+  },
+  {
+    title: "Chapter 11: METAR — Decoding Aviation Weather Reports",
+    html: `
+      <h3>METAR — Meteorological Aerodrome Report</h3>
+      <p>METAR is the standard format for routine aviation weather observations, issued hourly (or every 30 min for SPECI). Critical for DGCA exam.</p>
+      <h3>METAR Format</h3>
+      <div class="formula-box">
+        <div class="formula-title">Sample METAR — VIDP (Delhi)</div>
+        METAR VIDP 150230Z 28015KT 240V330 6000 -RA BKN025 OVC080 22/18 Q1010 BECMG 4000 RA
+      </div>
+      <table>
+        <tr><th>Element</th><th>Meaning</th></tr>
+        <tr><td>VIDP</td><td>ICAO station identifier (Delhi IGI)</td></tr>
+        <tr><td>150230Z</td><td>Day 15, time 0230 UTC (Zulu)</td></tr>
+        <tr><td>28015KT</td><td>Wind 280°/15 kts</td></tr>
+        <tr><td>240V330</td><td>Variable between 240° and 330°</td></tr>
+        <tr><td>6000</td><td>Visibility 6000 m</td></tr>
+        <tr><td>-RA</td><td>Light rain (- = light, = moderate, + = heavy)</td></tr>
+        <tr><td>BKN025</td><td>Broken cloud at 2500 ft AGL</td></tr>
+        <tr><td>OVC080</td><td>Overcast at 8000 ft AGL</td></tr>
+        <tr><td>22/18</td><td>Temperature 22°C / Dewpoint 18°C</td></tr>
+        <tr><td>Q1010</td><td>QNH 1010 hPa</td></tr>
+        <tr><td>BECMG</td><td>Becoming change follows</td></tr>
+      </table>
+      <h3>Cloud Amounts</h3>
+      <table>
+        <tr><th>Code</th><th>Amount</th><th>Oktas</th></tr>
+        <tr><td>FEW</td><td>1–2 oktas</td><td>1–2/8</td></tr>
+        <tr><td>SCT (Scattered)</td><td>3–4 oktas</td><td>3–4/8</td></tr>
+        <tr><td>BKN (Broken)</td><td>5–7 oktas</td><td>5–7/8</td></tr>
+        <tr><td>OVC (Overcast)</td><td>8 oktas</td><td>8/8</td></tr>
+        <tr><td>SKC / NCD / NSC</td><td>No cloud</td><td>0</td></tr>
+      </table>
+      <h3>Weather Phenomena Codes</h3>
+      <p>Descriptor (MI/BC/PR/DR/BL/SH/TS/FZ) + Weather (DZ/RA/SN/SG/IC/PL/GR/GS/UP) + Obscuration (BR/FG/FU/VA/DU/SA/HZ)</p>
+      <ul>
+        <li>FG = Fog (visibility < 1000m), BR = Mist (1000–5000m)</li>
+        <li>TS = Thunderstorm, SH = Shower, FZ = Freezing</li>
+        <li>CAVOK: Vis > 10km, No cloud below 5000 ft, No CB, No significant weather</li>
+      </ul>
+    `
+  },
+  {
+    title: "Chapter 12: TAF, SIGMETs & Weather Charts",
+    html: `
+      <h3>TAF — Terminal Aerodrome Forecast</h3>
+      <p>TAF gives forecast weather for an aerodrome for 9 or 24 hours. Issued by meteorological offices.</p>
+      <div class="formula-box">
+        <div class="formula-title">Sample TAF</div>
+        TAF VABB 150500Z 1506/1606 24015KT 9999 FEW020<br>
+        TEMPO 1508/1512 4000 SHRA BKN015CB<br>
+        BECMG 1514/1516 27010KT
+      </div>
+      <table>
+        <tr><th>Indicator</th><th>Meaning</th></tr>
+        <tr><td>TEMPO</td><td>Temporary fluctuation: change lasting < 1 hr each time, < half the period</td></tr>
+        <tr><td>BECMG</td><td>Becoming: gradual permanent change in specified time window</td></tr>
+        <tr><td>PROB30</td><td>30% probability of condition occurring</td></tr>
+        <tr><td>PROB40</td><td>40% probability (minimum threshold in TAF)</td></tr>
+        <tr><td>FM (time)</td><td>From: rapid permanent change, replaces all previous forecast</td></tr>
+        <tr><td>TX/TN</td><td>Maximum/minimum temperature forecast</td></tr>
+      </table>
+      <h3>SIGMET — Significant Meteorological Information</h3>
+      <ul>
+        <li>Issued for: Severe/extreme turbulence, severe icing, tropical cyclone, volcanic ash, widespread sandstorm/duststorm</li>
+        <li>Valid for: Up to 4 hours (convective up to 2 hrs)</li>
+        <li>Issued by: MWO (Meteorological Watch Office)</li>
+      </ul>
+      <h3>AIRMET — Airmen's Meteorological Information</h3>
+      <ul>
+        <li>For lower airspace (FL100 and below, or FL150 mountainous)</li>
+        <li>Moderate turbulence, moderate icing, mountain obscuration, surface visibility < 5000 m</li>
+      </ul>
+      <h3>PIREP — Pilot Report</h3>
+      <p>Reports from pilots in flight. Contains position, altitude, time, phenomena observed (turbulence intensity, icing, CB activity). Valuable for other pilots and forecasters.</p>
+    `
+  }
+];
+
+const list = document.getElementById('chapter-list');
+chapters.forEach((ch, i) => {
+  const li = document.createElement('li');
+  li.className = 'chapter-item';
+  li.id = 'chap-nav-' + i;
+  li.innerHTML = `<span class="chapter-num">${String(i+1).padStart(2,'0')}</span>${ch.title.replace(/^Chapter \d+: /, '')}`;
+  li.onclick = () => loadChapter(i);
+  list.appendChild(li);
+});
+loadChapter(0);
+</script>
+</body>
+</html>
